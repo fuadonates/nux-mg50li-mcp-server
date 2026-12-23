@@ -1,0 +1,16 @@
+{
+  "slot": "89C",
+  "name": "TEST AC30 IR",
+  "exp": ["RVB", "Spring", "level"],
+  "ctrl": "TAP",
+  "chain": [
+    {"block": "NG", "model": "Noise Gate", "params": {"sens": 25, "decay": 50}},
+    {"block": "AMP", "model": "Class A30", "params": {"gain": 45, "bass": 45, "treble": 55}},
+    {"block": "IR", "model": "AC30+AlnicoBlue", "params": {"level": 50, "low cut": 20, "high cut": 80, "pan": 50}},
+    {"block": "RVB", "model": "Spring", "params": {"decay": 30, "level": 15}}
+  ],
+  "scenes": {
+    "2": {"models": {"IR": {"model": "U61", "params": {"level": 50, "low cut": 20, "high cut": 80, "pan": 50}}}},
+    "3": {"models": {"IR": {"model": "U63", "params": {"level": 50, "low cut": 20, "high cut": 80, "pan": 50}}}}
+  }
+}

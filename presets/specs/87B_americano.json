@@ -1,0 +1,81 @@
+{
+  "slot": "87B",
+  "name": "RK AMERICANO",
+  "exp": [
+    "DLY",
+    "Tape Echo",
+    "level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 25,
+        "decay": 35
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Blues Drv",
+      "params": {
+        "level": 55,
+        "tone": 50,
+        "gain": 40
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Deluxe Rvb",
+      "params": {
+        "gain": 40,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FDeluxe112+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Tape Echo",
+      "params": {
+        "time": 35,
+        "level": 22,
+        "repeat": 25
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Spring",
+      "params": {
+        "decay": 45,
+        "level": 30
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "EFX"
+      ]
+    },
+    "3": {
+      "params": {
+        "EFX": {
+          "gain": 60
+        },
+        "DLY": {
+          "level": 30
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "slot": "84C",
+  "name": "MBV WHEN SLEEP",
+  "exp": [
+    "DLY",
+    "Reverse",
+    "mix"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 25,
+        "decay": 60
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Red Fuzz",
+      "params": {
+        "gain": 70,
+        "tone": 40,
+        "output": 50
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Hiwire",
+      "params": {
+        "normal": 35,
+        "bright": 30,
+        "bass": 45,
+        "middle": 55,
+        "treble": 50,
+        "master": 50,
+        "pres.": 40
+      }
+    },
+    {
+      "block": "IR",
+      "model": "Hiwa412+Fane",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 28,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Vibrator",
+      "enabled": false,
+      "params": {
+        "rate": 35,
+        "depth": 20
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Reverse",
+      "params": {
+        "time": 45,
+        "mix": 30,
+        "f.back": 20
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 60,
+        "pre.d": 20,
+        "liveliness": 50,
+        "level": 25
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "on": [
+        "MOD"
+      ],
+      "params": {
+        "DLY": {
+          "mix": 40
+        },
+        "EFX": {
+          "output": 14
+        }
+      }
+    },
+    "3": {
+      "on": [
+        "MOD"
+      ],
+      "params": {
+        "EFX": {
+          "gain": 85,
+          "output": 13
+        },
+        "DLY": {
+          "mix": 50,
+          "f.back": 35
+        },
+        "RVB": {
+          "level": 35
+        }
+      }
+    }
+  }
+}

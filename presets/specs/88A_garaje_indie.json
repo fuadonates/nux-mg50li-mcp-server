@@ -1,0 +1,71 @@
+{
+  "slot": "88A",
+  "name": "RK GARAJE INDIE",
+  "exp": [
+    "AMP",
+    "Class A30",
+    "gain"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 30,
+        "decay": 30
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "RC Boost",
+      "params": {
+        "gain": 40,
+        "vol": 60,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Class A30",
+      "params": {
+        "gain": 45,
+        "bass": 45,
+        "treble": 60
+      }
+    },
+    {
+      "block": "IR",
+      "model": "AC30+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Room",
+      "params": {
+        "decay": 25,
+        "tone": 55,
+        "level": 15
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "EFX"
+      ]
+    },
+    "3": {
+      "params": {
+        "AMP": {
+          "gain": 60
+        }
+      }
+    }
+  }
+}

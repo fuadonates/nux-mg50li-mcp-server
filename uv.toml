@@ -1,0 +1,2 @@
+# En carpetas sincronizadas con OneDrive los enlaces físicos fallan con el error 396.
+link-mode = "copy"

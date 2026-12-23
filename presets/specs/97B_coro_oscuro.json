@@ -1,0 +1,83 @@
+{
+  "slot": "97B",
+  "name": "CH CORO OSCURO",
+  "exp": [
+    "MOD",
+    "Detune",
+    "mix"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 25,
+        "decay": 40
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Vib King",
+      "params": {
+        "gain": 35,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FSuperRvb410+CTS",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Detune",
+      "params": {
+        "shift-l": 45,
+        "mix": 40,
+        "shift-r": 55
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "params": {
+        "e.level": 22,
+        "f.back": 30,
+        "d.time": 40
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Plate",
+      "params": {
+        "decay": 50,
+        "level": 30
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "MOD": {
+          "mix": 55
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "MOD": {
+          "mix": 55
+        },
+        "DLY": {
+          "f.back": 45
+        }
+      }
+    }
+  }
+}

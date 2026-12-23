@@ -1,0 +1,107 @@
+{
+  "slot": "83A",
+  "name": "BH SPACE SONG",
+  "exp": [
+    "RVB",
+    "Hall",
+    "level"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 15,
+        "decay": 60
+      }
+    },
+    {
+      "block": "CMP",
+      "model": "Rose Comp",
+      "params": {
+        "sustain": 35,
+        "level": 15
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Deluxe Rvb",
+      "params": {
+        "gain": 30,
+        "bass": 40,
+        "treble": 50
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FDeluxe112+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 40,
+        "high cut": 26,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Vibrator",
+      "params": {
+        "rate": 20,
+        "depth": 25
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Tape Echo",
+      "params": {
+        "time": 55,
+        "level": 28,
+        "repeat": 40
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 85,
+        "pre.d": 30,
+        "liveliness": 50,
+        "level": 40
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "models": {
+        "MOD": {
+          "model": "Tremolo",
+          "params": {
+            "rate": 30,
+            "depth": 45
+          }
+        }
+      },
+      "params": {
+        "IR": {
+          "level": 37
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "DLY": {
+          "level": 35,
+          "repeat": 55
+        },
+        "RVB": {
+          "decay": 100,
+          "level": 50
+        },
+        "IR": {
+          "level": 44
+        }
+      }
+    }
+  }
+}

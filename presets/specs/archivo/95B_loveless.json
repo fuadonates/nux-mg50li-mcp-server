@@ -1,0 +1,86 @@
+{
+  "slot": "95B",
+  "name": "LOVELESS",
+  "exp": [
+    "DLY",
+    "Reverse",
+    "mix"
+  ],
+  "chain": [
+    {
+      "block": "EFX",
+      "model": "Muff Fuzz",
+      "params": {
+        "volume": 55,
+        "tone": 40,
+        "sustain": 75
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Class A30",
+      "params": {
+        "gain": 35,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "AC30+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 27,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Vibrator",
+      "params": {
+        "rate": 20,
+        "depth": 30
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Reverse",
+      "params": {
+        "time": 55,
+        "mix": 35,
+        "f.back": 35
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 85,
+        "pre.d": 35,
+        "liveliness": 55,
+        "level": 45
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "off": [
+        "EFX"
+      ]
+    },
+    "3": {
+      "params": {
+        "EFX": {
+          "sustain": 90
+        },
+        "DLY": {
+          "mix": 50
+        },
+        "RVB": {
+          "level": 55
+        }
+      }
+    }
+  }
+}

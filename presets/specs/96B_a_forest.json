@@ -1,0 +1,99 @@
+{
+  "slot": "96B",
+  "name": "CURE A FOREST",
+  "exp": [
+    "DLY",
+    "Tape Echo",
+    "level"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 25,
+        "decay": 50
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Jazz Clean",
+      "params": {
+        "bright": 1,
+        "gain": 35,
+        "bass": 45,
+        "middle": 45,
+        "treble": 60
+      }
+    },
+    {
+      "block": "IR",
+      "model": "JC120",
+      "params": {
+        "level": 50,
+        "low cut": 33,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "CE-1",
+      "params": {
+        "inten.": 55,
+        "depth": 55,
+        "rate": 30
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Tape Echo",
+      "params": {
+        "time": 45,
+        "level": 30,
+        "repeat": 35
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Plate",
+      "params": {
+        "decay": 55,
+        "level": 30
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "models": {
+        "MOD": {
+          "model": "Flanger",
+          "params": {
+            "level": 50,
+            "rate": 20,
+            "width": 60,
+            "f.back": 45
+          }
+        }
+      },
+      "params": {
+        "DLY": {
+          "level": 26
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "DLY": {
+          "level": 38,
+          "repeat": 55
+        },
+        "RVB": {
+          "decay": 75,
+          "level": 40
+        }
+      }
+    }
+  }
+}

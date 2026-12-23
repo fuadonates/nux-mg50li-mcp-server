@@ -1,0 +1,20 @@
+{
+  "slot": "91C",
+  "name": "GZ REVERSO",
+  "exp": ["DLY", "Reverse", "mix"],
+  "chain": [
+    {"block": "NG", "model": "Noise Gate", "params": {"sens": 15, "decay": 50}},
+    {"block": "CMP", "model": "Rose Comp", "params": {"sustain": 35, "level": 55}},
+    {"block": "EFX", "model": "Blues Drv", "params": {"level": 55, "tone": 50, "gain": 35}},
+    {"block": "AMP", "model": "Twin Rvb", "params": {"bright": 1, "gain": 30, "bass": 40, "middle": 45, "treble": 60}},
+    {"block": "IR", "model": "FTwinRvb+JenC12K", "params": {"level": 50, "low cut": 36, "high cut": 34, "pan": 50}},
+    {"block": "MOD", "model": "U-Vibe", "params": {"speed": 30, "volume": 50, "inten.": 55, "ch/vib": 0}},
+    {"block": "DLY", "model": "Reverse", "params": {"time": 50, "mix": 25, "f.back": 30}},
+    {"block": "RVB", "model": "Hall", "params": {"decay": 70, "pre.d": 30, "liveliness": 50, "level": 40}}
+  ],
+  "scenes": {
+    "1": {"off": ["EFX"]},
+    "2": {"params": {"MOD": {"inten.": 40}, "RVB": {"level": 50}}},
+    "3": {"params": {"DLY": {"mix": 50, "f.back": 50}, "RVB": {"decay": 85}}}
+  }
+}

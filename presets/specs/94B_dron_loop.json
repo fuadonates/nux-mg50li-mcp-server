@@ -1,0 +1,83 @@
+{
+  "slot": "94B",
+  "name": "AM DRON LOOP",
+  "exp": [
+    "RVB",
+    "Shimmer",
+    "mix"
+  ],
+  "chain": [
+    {
+      "block": "AMP",
+      "model": "Jazz Clean",
+      "params": {
+        "bright": 0,
+        "gain": 25,
+        "bass": 45,
+        "middle": 45,
+        "treble": 50
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FTwinRvb+JenC12K",
+      "params": {
+        "level": 50,
+        "low cut": 37,
+        "high cut": 28,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "ST.Chorus",
+      "params": {
+        "inten.": 40,
+        "width": 70,
+        "rate": 15
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Reverse",
+      "params": {
+        "time": 60,
+        "mix": 35,
+        "f.back": 40
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Shimmer",
+      "params": {
+        "mix": 55,
+        "decay": 90,
+        "shim": 50
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "DLY": {
+          "mix": 65,
+          "f.back": 55
+        },
+        "RVB": {
+          "mix": 40
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "RVB": {
+          "mix": 75,
+          "decay": 100
+        },
+        "DLY": {
+          "mix": 50
+        }
+      }
+    }
+  }
+}

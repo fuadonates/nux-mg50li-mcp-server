@@ -1,0 +1,95 @@
+{
+  "slot": "87C",
+  "name": "RK ARENA 80",
+  "exp": [
+    "DLY",
+    "Digi Delay",
+    "e.level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 40,
+        "decay": 30
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "SLO 100",
+      "params": {
+        "gain": 60,
+        "master": 50,
+        "bass": 55,
+        "middle": 55,
+        "treble": 55,
+        "pres.": 50,
+        "deep": 0
+      }
+    },
+    {
+      "block": "IR",
+      "model": "SLO412+G12M",
+      "params": {
+        "level": 50,
+        "low cut": 40,
+        "high cut": 28,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "CE-2",
+      "params": {
+        "rate": 30,
+        "depth": 40
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "params": {
+        "e.level": 25,
+        "f.back": 35,
+        "d.time": 45
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 60,
+        "pre.d": 25,
+        "liveliness": 45,
+        "level": 30
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "MOD",
+        "DLY"
+      ]
+    },
+    "2": {
+      "off": [
+        "DLY"
+      ]
+    },
+    "3": {
+      "off": [
+        "MOD"
+      ],
+      "params": {
+        "AMP": {
+          "gain": 70
+        },
+        "DLY": {
+          "e.level": 30
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slot": "99A",
+  "name": "GZ LANA REVERB",
+  "exp": ["RVB", "Hall", "level"],
+  "chain": [
+    {"block": "NG", "model": "Noise Gate", "params": {"sens": 35, "decay": 30}},
+    {"block": "RVB", "model": "Hall", "params": {"decay": 80, "pre.d": 30, "liveliness": 50, "level": 40}},
+    {"block": "EFX", "model": "Muff Fuzz", "params": {"volume": 50, "tone": 35, "sustain": 65}},
+    {"block": "AMP", "model": "Twin Rvb", "params": {"gain": 25, "bass": 45, "treble": 50}},
+    {"block": "IR", "model": "FTwinRvb+JenC12K", "params": {"level": 50, "low cut": 35, "high cut": 30, "pan": 50}},
+    {"block": "MOD", "model": "ST.Chorus", "params": {"inten.": 35, "width": 70, "rate": 15}},
+    {"block": "DLY", "model": "Tape Echo", "params": {"time": 45, "level": 30, "repeat": 35}}
+  ],
+  "scenes": {
+    "2": {"off": ["EFX"]},
+    "3": {"params": {"RVB": {"level": 55, "decay": 90}, "EFX": {"sustain": 80}}}
+  }
+}

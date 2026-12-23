@@ -1,0 +1,107 @@
+{
+  "slot": "95A",
+  "name": "GZ PEDALBOARD",
+  "exp": [
+    "RVB",
+    "Hall",
+    "level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 40
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Muff Fuzz",
+      "params": {
+        "volume": 60,
+        "tone": 50,
+        "sustain": 70
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Class A30",
+      "params": {
+        "gain": 30,
+        "bass": 45,
+        "treble": 50
+      }
+    },
+    {
+      "block": "IR",
+      "model": "AC30+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 37,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "EQ",
+      "model": "6-Band EQ",
+      "params": {
+        "100": 50,
+        "220": 50,
+        "500": 50,
+        "1.2k": 50,
+        "2.6k": 50,
+        "6.4k": 50,
+        "level": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Tape Echo",
+      "params": {
+        "time": 45,
+        "level": 28,
+        "repeat": 35
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 70,
+        "pre.d": 25,
+        "liveliness": 45,
+        "level": 38
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "EFX": {
+          "volume": 62,
+          "tone": 35,
+          "sustain": 65
+        },
+        "EQ": {
+          "100": 60,
+          "220": 57,
+          "1.2k": 43
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "EFX": {
+          "tone": 65,
+          "sustain": 85
+        },
+        "EQ": {
+          "500": 56,
+          "1.2k": 56
+        }
+      }
+    }
+  }
+}

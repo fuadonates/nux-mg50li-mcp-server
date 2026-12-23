@@ -1,0 +1,129 @@
+{
+  "slot": "89C",
+  "name": "GZ DREAM DOBLE",
+  "exp": [
+    "RVB",
+    "Hall",
+    "level"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 15,
+        "decay": 55
+      }
+    },
+    {
+      "block": "CMP",
+      "model": "Rose Comp",
+      "params": {
+        "sustain": 40,
+        "level": 50
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Blues Drv",
+      "enabled": false,
+      "params": {
+        "gain": 45,
+        "tone": 45,
+        "level": 50
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Twin Rvb",
+      "params": {
+        "gain": 30,
+        "bass": 45,
+        "middle": 50,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FTwinRvb+JenC12K",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Detune",
+      "params": {
+        "shift-l": 42,
+        "mix": 40,
+        "shift-r": 58
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Stereo Delay",
+      "params": {
+        "l.level": 30,
+        "l.repeat": 25,
+        "l.time": 30,
+        "r.level": 6,
+        "r.repeat": 55,
+        "r.time": 70
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 80,
+        "pre.d": 30,
+        "liveliness": 50,
+        "level": 30
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "MOD": {
+          "mix": 55
+        },
+        "RVB": {
+          "decay": 95,
+          "level": 42
+        },
+        "IR": {
+          "level": 38
+        }
+      }
+    },
+    "3": {
+      "on": [
+        "EFX"
+      ],
+      "params": {
+        "DLY": {
+          "l.repeat": 40,
+          "r.repeat": 70
+        },
+        "RVB": {
+          "level": 38
+        },
+        "EFX": {
+          "level": 27
+        }
+      }
+    },
+    "1": {
+      "params": {
+        "IR": {
+          "level": 39
+        }
+      }
+    }
+  }
+}

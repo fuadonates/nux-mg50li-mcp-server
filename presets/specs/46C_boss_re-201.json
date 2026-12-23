@@ -1,0 +1,78 @@
+{
+  "slot": "46C",
+  "name": "BOSS RE-201",
+  "preset_volume_db": 0,
+  "ctrl": "TAP",
+  "exp": [
+    "DLY",
+    "Tape Echo",
+    "level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 45
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Deluxe Rvb",
+      "params": {
+        "gain": 30,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FDeluxe112+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 37,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Tape Echo",
+      "params": {
+        "time": 20,
+        "level": 35,
+        "repeat": 20
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Spring",
+      "params": {
+        "decay": 40,
+        "level": 22
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "DLY": {
+          "time": 45,
+          "repeat": 40
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "DLY": {
+          "time": 60,
+          "repeat": 70
+        },
+        "RVB": {
+          "decay": 60
+        }
+      }
+    }
+  }
+}

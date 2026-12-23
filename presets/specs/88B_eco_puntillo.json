@@ -1,0 +1,84 @@
+{
+  "slot": "88B",
+  "name": "DL PUNTILLO",
+  "exp": [
+    "DLY",
+    "Digi Delay",
+    "f.back"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 45
+      }
+    },
+    {
+      "block": "CMP",
+      "model": "Rose Comp",
+      "params": {
+        "sustain": 40,
+        "level": 55
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Class A30",
+      "params": {
+        "gain": 35,
+        "bass": 40,
+        "treble": 60
+      }
+    },
+    {
+      "block": "IR",
+      "model": "AC30+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "params": {
+        "e.level": 35,
+        "f.back": 40,
+        "d.time": 38
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 55,
+        "pre.d": 20,
+        "liveliness": 45,
+        "level": 25
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "DLY": {
+          "e.level": 45
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "AMP": {
+          "gain": 50
+        },
+        "DLY": {
+          "f.back": 55
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "slot": "44C",
+  "name": "BOSS BOOST",
+  "preset_volume_db": 0,
+  "ctrl": "TAP",
+  "exp": [
+    "RVB",
+    "Room",
+    "level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 45
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Blues Drv",
+      "params": {
+        "level": 75,
+        "tone": 55,
+        "gain": 10
+      },
+      "enabled": false
+    },
+    {
+      "block": "AMP",
+      "model": "Deluxe Rvb",
+      "params": {
+        "gain": 55,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FDeluxe112+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 37,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Room",
+      "params": {
+        "decay": 35,
+        "tone": 50,
+        "level": 20
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "on": [
+        "EFX"
+      ]
+    },
+    "3": {
+      "on": [
+        "EFX"
+      ],
+      "models": {
+        "EFX": {
+          "model": "Dist One",
+          "params": {
+            "level": 60,
+            "tone": 50,
+            "drive": 30
+          }
+        }
+      }
+    }
+  }
+}

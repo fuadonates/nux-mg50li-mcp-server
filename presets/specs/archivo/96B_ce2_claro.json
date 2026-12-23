@@ -1,0 +1,84 @@
+{
+  "slot": "96B",
+  "name": "CE2 CLARO",
+  "exp": [
+    "MOD",
+    "CE-2",
+    "depth"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 45
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Twin Rvb",
+      "params": {
+        "bright": 0,
+        "gain": 30,
+        "bass": 45,
+        "middle": 50,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FTwinRvb+JenC12K",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "CE-2",
+      "params": {
+        "rate": 30,
+        "depth": 45
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Analog Delay",
+      "params": {
+        "repeat": 30,
+        "echo": 20,
+        "inten.": 18
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Spring",
+      "params": {
+        "decay": 45,
+        "level": 28
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "MOD": {
+          "depth": 60
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "AMP": {
+          "gain": 45
+        },
+        "DLY": {
+          "inten.": 28
+        }
+      }
+    }
+  }
+}

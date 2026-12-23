@@ -1,0 +1,1662 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>MG-50Li · Centro de control</title>
+    <script>
+      // Tema guardado antes de pintar: evita el destello en claro y no depende de WebGL.
+      try {
+        if (localStorage.getItem("mg50li-tema") === "noche")
+          document.documentElement.dataset.theme = "noche";
+      } catch {}
+    </script>
+    <style>
+      /*FONT*/
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+        font-feature-settings: "cv11", "ss01";
+        --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+        --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+        --bg: #e9e9e6;
+        --paper: #f9f9f7;
+        --ink: #202322;
+        --muted: #535856;
+        --line: #bfc1bc;
+        --soft: #dedfdb;
+        --spot: #fff;
+        --accent: #1952d4;
+        --on: #fff;
+        --shadow: #191e2912;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #191c1f;
+          --paper: #24282c;
+          --ink: #f1f3f4;
+          --muted: #b5bcbf;
+          --line: #45494f;
+          --soft: #353b40;
+          --spot: #3b3e42;
+          --accent: #94b5ff;
+          --on: #172339;
+          --shadow: #0003;
+        }
+      }
+      /* Tema Noche: violeta y azul profundos, elegido a mano y guardado en el navegador. */
+      :root[data-theme="noche"] {
+        color-scheme: dark;
+        --bg: #110e1d;
+        --paper: #1c1830;
+        --ink: #eeebf8;
+        --muted: #aaa4c6;
+        --line: #3a3358;
+        --soft: #2a2444;
+        --spot: #3b2d6e;
+        --accent: #a991ff;
+        --on: #170f31;
+        --shadow: #0008;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      :root[data-theme="noche"] body {
+        background:
+          radial-gradient(ellipse 70% 55% at 18% 0%, #2c1f5c, transparent 70%),
+          radial-gradient(ellipse 60% 60% at 92% 100%, #0f2b52, transparent 70%),
+          var(--bg);
+        background-attachment: fixed;
+      }
+      #mg50 {
+        max-width: 1660px;
+        margin: auto;
+        min-height: 100svh;
+        padding: 0 clamp(14px, 4vw, 70px) 16px;
+        display: flex;
+        flex-direction: column;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      header,
+      footer,
+      .row,
+      .views,
+      .choice,
+      .palette,
+      .title,
+      .zone {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer,
+      .row {
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        padding: clamp(18px, 3.4vh, 38px) 0 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .title {
+        gap: 16px;
+      }
+      h1 {
+        font-size: clamp(25px, 2.65vw, 43px);
+        font-weight: 680;
+        line-height: 1.05;
+        letter-spacing: -0.045em;
+      }
+      .eyebrow,
+      .micro,
+      .hint {
+        font-size: 11px;
+        font-weight: 620;
+        line-height: 1.45;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      /* La monoespaciada queda solo para números: porcentajes, escenas, lecturas. */
+      output {
+        font: 600 11px/1.45 var(--mono);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+      .eyebrow {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        margin-bottom: 6px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(150deg, #2b2f37, #121418);
+        height: 54px;
+        width: 54px;
+        border-radius: 14px;
+        box-shadow:
+          0 3px 10px var(--shadow),
+          inset 0 1px 0 #ffffff1f;
+      }
+      h1 small {
+        font-size: 0.42em;
+        font-weight: 520;
+        letter-spacing: -0.01em;
+        color: var(--muted);
+      }
+      .headRight {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 3px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button,
+      select {
+        border: 0;
+        background: transparent;
+        min-height: 44px;
+      }
+      button {
+        font-weight: 540;
+        font-size: 14px;
+        transition:
+          background-color 0.18s,
+          color 0.18s;
+      }
+      button:hover {
+        background: var(--soft);
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .palette,
+      .choice,
+      .views {
+        gap: 3px;
+      }
+      .palette button,
+      .choice button,
+      .views button {
+        padding: 0 16px;
+        border-radius: 8px;
+      }
+      .palette button {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .palette i {
+        width: 16px;
+        height: 16px;
+        display: block;
+        border-radius: 50%;
+        border: 1px solid #7777;
+      }
+      .palette button[aria-pressed="true"],
+      .views button[aria-pressed="true"] {
+        background: var(--paper);
+        box-shadow: 0 2px 6px var(--shadow);
+      }
+      #stage {
+        position: relative;
+        isolation: isolate;
+        flex: 1;
+        min-height: clamp(380px, 42vw, 710px);
+        background: radial-gradient(ellipse closest-side at 51% 51%, var(--spot), transparent);
+      }
+      #stage canvas {
+        position: absolute;
+        inset: 0;
+        touch-action: none;
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+      }
+      #msg {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        margin: 40px;
+      }
+      #msg[hidden] {
+        display: none;
+      }
+      #tip {
+        position: absolute;
+        pointer-events: none;
+        background: var(--ink);
+        color: var(--paper);
+        font-size: 13px;
+        font-weight: 550;
+        border-radius: 7px;
+        padding: 7px 12px;
+        max-width: 240px;
+        z-index: 1;
+      }
+      .nav {
+        padding: 0 0 10px;
+        flex-wrap: wrap;
+      }
+      .views {
+        padding: 3px;
+        background: var(--soft);
+        border-radius: 11px;
+      }
+      .views button {
+        padding: 0 10px;
+        min-height: 40px;
+      }
+      .hint {
+        letter-spacing: 0.03em;
+        text-transform: none;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-weight: 400;
+      }
+      .zoom {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .zoom button {
+        width: 44px;
+        font-size: 21px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+      }
+      .rack {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--paper);
+        padding: 19px 26px;
+        box-shadow: 0 5px 18px var(--shadow);
+        display: grid;
+        grid-template-columns: minmax(270px, 1.28fr) minmax(195px, 0.75fr) minmax(200px, 1fr);
+        align-items: center;
+      }
+      .zone {
+        align-items: stretch;
+        flex-direction: column;
+        min-width: 0;
+        gap: 6px;
+        padding: 0 clamp(16px, 3vw, 52px);
+        border-left: 1px solid var(--line);
+      }
+      .zone:first-child {
+        border: 0;
+        padding-left: 0;
+      }
+      .zone:last-child {
+        padding-right: 0;
+      }
+      .zone .micro {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .zone select {
+        padding-right: 8px;
+        width: 100%;
+        min-width: 0;
+        font-weight: 670;
+        font-size: clamp(16px, 1.55vw, 25px);
+        letter-spacing: -0.03em;
+        margin-left: -4px;
+      }
+      option {
+        background: var(--paper);
+        color: var(--ink);
+        font-size: 16px;
+      }
+      .choice {
+        gap: 6px;
+      }
+      .choice button {
+        flex: 1;
+        font-family: var(--mono);
+        font-weight: 650;
+        min-width: 44px;
+        padding: 0;
+        background: var(--soft);
+      }
+      .choice button[aria-pressed="true"] {
+        background: var(--accent);
+        color: var(--on);
+      }
+      output {
+        color: var(--accent);
+        font-size: 14px;
+        line-height: 1;
+      }
+      input[type="range"] {
+        width: 100%;
+        margin: 0;
+        height: 44px;
+        accent-color: var(--accent);
+      }
+      footer {
+        padding: 8px 1px 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #info {
+        font-weight: 550;
+        overflow-wrap: anywhere;
+      }
+      .readout {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      /* Una sola familia de botones de herramienta: arriba (Ajustes, Conexiones) y abajo. */
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .tool,
+      .hardware button,
+      #block {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 38px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--paper);
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 560;
+        white-space: nowrap;
+      }
+      .tool[hidden] {
+        display: none;
+      }
+      .tool svg {
+        flex-shrink: 0;
+        color: var(--muted);
+      }
+      .tool:hover,
+      #block:hover {
+        border-color: var(--accent);
+        background: var(--paper);
+      }
+      .tool[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on);
+      }
+      .tool[aria-pressed="true"] svg {
+        color: inherit;
+      }
+      .tool:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      #block {
+        max-width: 170px;
+        padding-right: 6px;
+      }
+      /* Cadena del pie: cada bloque con su color de categoría, como en el LCD. */
+      .fx {
+        white-space: nowrap;
+        font-weight: 620;
+      }
+      .fx::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin: 0 5px 1px 1px;
+        border-radius: 2px;
+        background: var(--c);
+        box-shadow: 0 0 0 1px #0004;
+      }
+      .readout {
+        flex-wrap: wrap;
+      }
+      .views {
+        flex-wrap: wrap;
+      }
+      @media (max-width: 1150px) {
+        .hardware {
+          order: 2;
+          flex-basis: 100%;
+          justify-content: center;
+        }
+      }
+      #search {
+        color: var(--ink);
+        background: var(--paper);
+        font: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        width: min(30vw, 360px);
+        min-height: 44px;
+      }
+      #status {
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+      @media (min-width: 981px) and (min-height: 600px) {
+        /* Ventana de escritorio: modelo, preset y escenas a la vista sin desplazar la página. */
+        #mg50 {
+          box-sizing: border-box;
+          height: 100svh;
+          min-height: 0;
+        }
+        #stage {
+          min-height: 220px;
+        }
+      }
+      @media (max-width: 980px) {
+        .hint {
+          display: none;
+        }
+        .rack {
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+          padding: 16px 18px;
+        }
+        .zone:first-child {
+          grid-column: 1/-1;
+          border-bottom: 1px solid var(--line);
+          padding: 0 0 10px;
+          gap: 0;
+        }
+        .zone:nth-child(2) {
+          border: 0;
+          padding: 0;
+        }
+        .zone:last-child {
+          padding-left: 16px;
+        }
+        #stage {
+          min-height: clamp(265px, 55vw, 535px);
+        }
+      }
+      @media (max-width: 600px) {
+        header {
+          flex-wrap: wrap;
+        }
+        #search {
+          order: 1;
+          width: 100%;
+        }
+        .readout {
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .title {
+          gap: 9px;
+        }
+        .eyebrow {
+          font-size: 9px;
+          margin-bottom: 4px;
+        }
+        .brand {
+          display: none;
+        }
+        .palette {
+          gap: 0;
+        }
+        .palette button {
+          padding: 0 9px;
+          font-size: 12px;
+          gap: 5px;
+        }
+        .views button {
+          padding: 0 9px;
+          font-size: 12px;
+        }
+        .zoom button {
+          width: 44px;
+          min-height: 44px;
+        }
+        .nav {
+          gap: 6px;
+          justify-content: center;
+        }
+        .rack {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        .zone:last-child {
+          padding: 0;
+          border: 0;
+        }
+        .zone:first-child {
+          padding-bottom: 8px;
+        }
+        .micro {
+          font-size: 10px;
+        }
+        footer {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 4px;
+        }
+        .zone {
+          gap: 3px;
+        }
+        .zone select {
+          font-size: 18px;
+        }
+        #stage {
+          min-height: clamp(255px, 70vw, 390px);
+        }
+      }
+      @media (max-width: 510px) {
+        .nav {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .views {
+          flex: 1 0 100%;
+        }
+        .views button {
+          flex: 1;
+        }
+        .palette button span {
+          display: none;
+        }
+        .palette i {
+          width: 22px;
+          height: 22px;
+        }
+        .palette button {
+          padding: 0 11px;
+        }
+        .zoom {
+          gap: 0;
+        }
+        .zoom button {
+          width: 36px;
+          border: 0;
+        }
+        .views button {
+          padding: 0 4px;
+        }
+      }
+      @media (pointer: coarse) {
+        .views button,
+        .zoom button {
+          min-height: 44px;
+          min-width: 44px;
+        }
+      }
+      .hardware,
+      .portsHead {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .portsHead button,
+      #ports button {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        padding: 7px 13px;
+        border-radius: 10px;
+        font-size: 13px;
+      }
+      .hardware button:hover,
+      .portsHead button:hover,
+      #ports button:hover {
+        border-color: var(--accent);
+      }
+      #power {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      #power svg {
+        color: var(--muted);
+      }
+      #power[aria-pressed="true"] svg {
+        color: var(--accent);
+      }
+      #power:disabled,
+      #ports button:disabled {
+        cursor: default;
+        opacity: 1;
+      }
+      #usbLive:not([hidden]) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 16px;
+        padding: 9px 12px;
+        background: var(--paper);
+        border-radius: 10px;
+        font-size: 13px;
+      }
+      #usbLive[data-ready="true"] #reading::before {
+        content: "";
+        display: inline-block;
+        height: 9px;
+        width: 9px;
+        border-radius: 50%;
+        background: #19b572;
+        margin-right: 9px;
+      }
+      #reading {
+        font-variant-numeric: tabular-nums;
+        font-weight: 650;
+      }
+      #lastChange {
+        margin-right: auto;
+      }
+      #monitorToggle[aria-expanded="true"] {
+        color: var(--accent);
+        background: var(--bg);
+        border-radius: 8px;
+      }
+      #usbMonitor {
+        width: 100%;
+        min-width: 0;
+        border-top: 1px solid var(--line);
+        font-variant-numeric: tabular-nums;
+      }
+      #usbMonitor > div {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #monitorState {
+        color: var(--accent);
+        padding: 8px 0;
+      }
+      #usbMonitor p,
+      #activity time {
+        color: var(--muted);
+      }
+      #activity {
+        margin: 6px 0 0;
+        padding: 0;
+        overflow-y: auto;
+        max-height: 124px;
+      }
+      #activity li {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px;
+        padding: 6px 0;
+        border-top: 1px solid var(--soft);
+        overflow-wrap: anywhere;
+      }
+      #activity li:first-child strong {
+        color: var(--accent);
+      }
+      #controlFeedback {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 9px 16px;
+        box-shadow: 0 2px 10px var(--shadow);
+        font-size: 13px;
+        width: max-content;
+        max-width: 98%;
+        text-align: center;
+        pointer-events: none;
+      }
+      #controlFeedback[data-error="true"] {
+        border-color: #ed8042;
+      }
+      #pedalSave {
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        padding: 8px 16px;
+        border-radius: 12px;
+        background: #ffb84d;
+        color: #1b1300;
+        font-weight: 600;
+        box-shadow: 0 2px 10px var(--shadow);
+      }
+      #savePedal,
+      #discardPreset {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        color: var(--ink);
+        max-width: min(92vw, 434px);
+        padding: 24px;
+      }
+      #savePedal::backdrop,
+      #discardPreset::backdrop {
+        background: #020c1988;
+      }
+      #savePedal p,
+      #discardPreset p {
+        line-height: 1.45;
+      }
+      #savePedal button,
+      #discardPreset button {
+        padding: 10px;
+        border-radius: 8px;
+        background: var(--soft);
+        margin-right: 6px;
+      }
+      #savePedal button[value="save"],
+      #discardPreset button[value="discard"] {
+        background: #ac3623;
+        color: white;
+      }
+      #lcdWindow {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        text-decoration: none;
+        color: var(--accent);
+        font-weight: 600;
+        padding: 7px 4px;
+      }
+      #lcdWindow:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 510px) {
+        .views {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .views button:first-child {
+          grid-column: span 2;
+        }
+        #lastChange {
+          flex-basis: 100%;
+          order: 3;
+        }
+        #reading {
+          flex-basis: 100%;
+        }
+        #follow {
+          margin-left: auto;
+        }
+      }
+      #follow {
+        background: var(--soft);
+        border-radius: 8px;
+        padding: 5px 12px;
+      }
+      #rig {
+        padding: 14px;
+        background: var(--soft);
+        border-radius: 14px;
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+      #rigToggle[aria-expanded="true"],
+      #ports button[data-state="1"] {
+        background: var(--accent);
+        color: var(--on);
+      }
+      #portCount {
+        font-weight: 600;
+        margin-right: auto;
+      }
+      #ports {
+        display: grid;
+        gap: 6px;
+        grid-template-columns: repeat(auto-fit, minmax(134px, 1fr));
+        margin: 12px 0;
+      }
+      #ports button {
+        text-align: left;
+        display: grid;
+        gap: 4px;
+        padding: 10px;
+      }
+      #ports small {
+        font-size: 12px;
+        font-weight: 400;
+      }
+      #liveNote {
+        margin-top: 6px;
+        color: var(--muted);
+      }
+      @media (max-width: 1040px) {
+        .hardware {
+          order: 2;
+          flex-basis: 100%;
+          justify-content: center;
+        }
+      }
+      @media (max-width: 460px) {
+        #ports {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hardware button,
+        .tool {
+          font-size: 12px;
+          padding: 0 9px;
+        }
+      }
+      /* Segunda ronda: títulos, Apariencia, zoom flotante, respuesta táctil, EXP y selector. */
+      h1 {
+        font-family: var(--display);
+        font-weight: 650;
+        letter-spacing: -0.035em;
+      }
+      h1 small {
+        font-family: "Inter", system-ui, sans-serif;
+      }
+      .look {
+        position: relative;
+      }
+      .look summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--paper);
+        font-size: 13px;
+        font-weight: 560;
+        cursor: pointer;
+        transition:
+          border-color 0.18s,
+          transform 0.12s;
+      }
+      .look summary::-webkit-details-marker {
+        display: none;
+      }
+      .look summary:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .look[open] summary {
+        border-color: var(--accent);
+      }
+      .lookPanel {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+        z-index: 30;
+        display: grid;
+        gap: 6px;
+        padding: 12px;
+        min-width: 230px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 14px 36px var(--shadow);
+      }
+      .lookPanel .palette {
+        display: flex;
+        margin-bottom: 4px;
+      }
+      .lookPanel .palette button {
+        flex: 1;
+        min-height: 40px;
+        padding: 0 12px;
+        background: var(--soft);
+      }
+      .lookPanel .palette button[aria-pressed="true"] {
+        background: var(--paper);
+        box-shadow: inset 0 0 0 2px var(--accent);
+      }
+      #stage .zoom {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        z-index: 2;
+        flex-direction: column;
+        gap: 2px;
+        padding: 4px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: color-mix(in srgb, var(--paper) 80%, transparent);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 6px 18px var(--shadow);
+      }
+      #stage .zoom button {
+        width: 38px;
+        height: 38px;
+        min-height: 38px;
+        font-size: 19px;
+        border: 0;
+      }
+      button {
+        transition:
+          background-color 0.18s,
+          color 0.18s,
+          box-shadow 0.18s,
+          transform 0.12s;
+      }
+      button:not(:disabled):active,
+      .look summary:active {
+        transform: translateY(1px) scale(0.97);
+      }
+      .tool:not(:disabled):hover,
+      .hardware button:not(:disabled):hover {
+        box-shadow: 0 3px 10px var(--shadow);
+      }
+      /* Pastilla deslizante: vistas y escenas como un único control segmentado. */
+      .views,
+      .choice {
+        position: relative;
+        isolation: isolate;
+      }
+      .choice {
+        gap: 3px;
+        padding: 3px;
+        background: var(--soft);
+        border-radius: 11px;
+      }
+      .choice button {
+        background: transparent;
+        min-height: 38px;
+      }
+      .choice button:not([aria-pressed="true"]):not(:disabled):hover {
+        background: color-mix(in srgb, var(--paper) 60%, transparent);
+      }
+      .pill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: -1;
+        border-radius: 8px;
+        pointer-events: none;
+        transition:
+          transform 0.3s cubic-bezier(0.3, 0.7, 0.2, 1),
+          width 0.3s cubic-bezier(0.3, 0.7, 0.2, 1),
+          height 0.3s;
+      }
+      .pill.still {
+        transition: none;
+      }
+      .views .pill {
+        background: var(--paper);
+        box-shadow: 0 2px 6px var(--shadow);
+      }
+      .choice .pill {
+        background: var(--accent);
+        box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 40%, transparent);
+      }
+      .views button[aria-pressed="true"],
+      .choice button[aria-pressed="true"] {
+        background: transparent;
+        box-shadow: none;
+      }
+      .choice button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      /* EXP con forma de pedal: pista que se llena y tope de goma. */
+      #exp {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+        --v: 50;
+      }
+      #exp::-webkit-slider-runnable-track {
+        height: 10px;
+        border-radius: 6px;
+        background: linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--accent) 55%, transparent),
+          var(--accent) calc(11px + (100% - 22px) * var(--v) / 100),
+          var(--soft) calc(11px + (100% - 22px) * var(--v) / 100)
+        );
+        box-shadow: inset 0 1px 2px #0003;
+      }
+      #exp::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 22px;
+        height: 30px;
+        margin-top: -10px;
+        border-radius: 7px;
+        border: 1px solid #000a;
+        background: repeating-linear-gradient(0deg, #34373e 0 3px, #1b1d21 3px 5px);
+        box-shadow:
+          0 3px 8px var(--shadow),
+          inset 0 1px 0 #fff3;
+      }
+      #exp::-moz-range-track {
+        height: 10px;
+        border-radius: 6px;
+        background: var(--soft);
+      }
+      #exp::-moz-range-progress {
+        height: 10px;
+        border-radius: 6px;
+        background: var(--accent);
+      }
+      #exp::-moz-range-thumb {
+        width: 22px;
+        height: 30px;
+        border-radius: 7px;
+        border: 1px solid #000a;
+        background: repeating-linear-gradient(0deg, #34373e 0 3px, #1b1d21 3px 5px);
+      }
+      #exp:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #val {
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      /* Selector de preset propio. El select original queda debajo, invisible. */
+      .picker {
+        position: relative;
+        min-width: 0;
+      }
+      .picker select {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .pickerTrigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+        padding: 0 6px 0 4px;
+        margin-left: -4px;
+        border-radius: 9px;
+        text-align: left;
+        font-family: var(--display);
+        font-weight: 650;
+        font-size: clamp(16px, 1.55vw, 25px);
+        letter-spacing: -0.025em;
+      }
+      .pickerTrigger span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .pickerTrigger svg {
+        flex: none;
+        color: var(--muted);
+        transition: transform 0.2s;
+      }
+      .pickerTrigger[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+      .pickerTrigger:disabled {
+        cursor: default;
+        opacity: 0.6;
+      }
+      .pickerPop {
+        position: absolute;
+        left: -12px;
+        bottom: calc(100% + 12px);
+        z-index: 30;
+        width: min(460px, 92vw);
+        max-height: min(440px, 62vh);
+        display: flex;
+        flex-direction: column;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 18px 44px var(--shadow);
+        overflow: hidden;
+      }
+      .pickerPop[hidden] {
+        display: none;
+      }
+      .pickerPop input {
+        margin: 10px;
+        min-height: 40px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--bg);
+        cursor: text;
+        font-size: 16px;
+        outline-offset: 0;
+      }
+      .pickerPop ul {
+        /* Referencia de offsetTop para mantener a la vista el elegido con flechas. */
+        position: relative;
+        list-style: none;
+        margin: 0;
+        padding: 0 6px 8px;
+        overflow: auto;
+      }
+      .pickerPop li {
+        display: grid;
+        grid-template-columns: 46px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        min-height: 38px;
+        padding: 0 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .pickerPop li b {
+        font: 600 12px var(--mono);
+        color: var(--muted);
+      }
+      .pickerPop li span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 560;
+      }
+      .pickerPop li i {
+        display: flex;
+        gap: 3px;
+      }
+      .pickerPop li em {
+        display: block;
+        width: 7px;
+        height: 7px;
+        border-radius: 2px;
+      }
+      .pickerPop li.active,
+      .pickerPop li:hover {
+        background: var(--soft);
+      }
+      .pickerPop li[aria-selected="true"] span {
+        color: var(--accent);
+      }
+      .pickerPop li.empty {
+        display: block;
+        padding: 10px;
+        color: var(--muted);
+        cursor: default;
+      }
+      @media (pointer: coarse) {
+        #stage .zoom button,
+        .look summary,
+        .lookPanel .palette button {
+          width: auto;
+          min-width: 44px;
+          min-height: 44px;
+        }
+        #stage .zoom button {
+          height: 44px;
+        }
+      }
+      /* Silueta mientras carga el modelo 3D. */
+      #msg {
+        align-content: center;
+        gap: 16px;
+        color: var(--muted);
+      }
+      #msg .ghost {
+        width: min(340px, 60%);
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 2;
+        animation: ghost 1.4s ease-in-out infinite alternate;
+      }
+      @keyframes ghost {
+        from {
+          opacity: 0.4;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button {
+          transition: none;
+        }
+        .pill,
+        .pickerTrigger svg,
+        #msg .ghost {
+          transition: none;
+          animation: none;
+        }
+      }
+      .compareArea {
+        flex: 1;
+        display: grid;
+        min-height: 315px;
+        grid-template-columns: minmax(0, 1fr) clamp(330px, 29vw, 434px);
+        gap: 12px;
+        margin: 10px 0;
+      }
+      .compareArea #stage { border-radius: 16px; overflow: hidden }
+      .compareArea:has(#comparison[hidden]) { grid-template-columns: minmax(0, 1fr) }
+      #comparison {
+        min-width: 0;
+        box-sizing: border-box;
+        height: 100%;
+        contain: size;
+        overflow: auto;
+        color: var(--ink);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        font-size: 13px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+        box-shadow: 0 5px 18px var(--shadow);
+      }
+      #compareToggle[aria-expanded="true"] {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      #comparison select {
+        width: 100%;
+        min-height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0 8px;
+        background: var(--paper);
+        text-overflow: ellipsis;
+        font-weight: 560;
+      }
+      #comparison select:disabled { opacity: 1; cursor: default; color: var(--ink) }
+      #comparison .snapshot { font-family: "JetBrains Mono", monospace }
+      #comparison label, #comparison .snapshot {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        margin: 7px 0 4px;
+      }
+      .compareTitle { display: flex; justify-content: space-between; align-items: baseline; gap: 10px }
+      #slotScene { font: 650 17px "JetBrains Mono", monospace }
+      #result { color: var(--accent); font-size: 13px; font-weight: 600 }
+      #comparison h3 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font: 640 14px "Inter", sans-serif;
+        margin: 15px 0 6px;
+      }
+      #comparison h3::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border: 1px solid #146975;
+        border-radius: 50%;
+        background: #49e3eb;
+      }
+      #comparison h3.effect::before {
+        border-color: #925509;
+        background: #ffb84d;
+        border-radius: 2px;
+        transform: rotate(45deg) scale(0.85);
+      }
+      #comparison table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12px }
+      #comparison th, #comparison td {
+        padding: 6px 3px;
+        text-align: left;
+        border-bottom: 1px solid var(--soft);
+        font-weight: 520;
+      }
+      #comparison thead th { padding-block: 4px; color: var(--muted); font-size: 11px }
+      #comparison th:first-child { width: 41% }
+      #comparison td { font-family: "JetBrains Mono", monospace }
+      #comparison td:last-child { font-weight: 700 }
+      #comparison button {
+        padding: 0;
+        min-height: 36px;
+        color: var(--accent);
+        font-weight: 650;
+        text-align: left;
+      }
+      #comparison button:hover, #comparison button:focus-visible { text-decoration: underline }
+      #warnings { color: var(--muted); font-size: 12px; margin-top: 14px }
+      #warnings summary { cursor: pointer }
+      #warningText { white-space: pre-line }
+      #compareLink { text-decoration: none; color: var(--accent); margin-left: auto }
+      @media (max-width: 600px) {
+        #compareLink { order: 2; margin-left: 0; min-height: 44px }
+      }
+      #mg50[data-live="true"] #compareLink, #mg50:has(#comparison:not([hidden])) #compareLink { display: none }
+      @media (max-width: 980px) {
+        .compareArea { display: contents }
+        #mg50:has(.compareArea) .nav { order: 4 }
+        #mg50:has(.compareArea) #rig { order: 5 }
+        #mg50:has(.compareArea) footer { order: 6 }
+        .compareArea #stage .zoom {
+          flex-direction: row;
+          bottom: 1px;
+          right: 0;
+        }
+        #mg50:has(.compareArea) .rack { margin-top: 10px }
+        #comparison {
+          order: 3;
+          height: auto;
+          contain: none;
+          margin: 12px 0;
+          padding: 14px;
+        }
+        #comparison button, #comparison select { min-height: 44px }
+      }
+
+    </style>
+  </head>
+  <body>
+    <main id="mg50">
+      <header>
+        <div class="title">
+          <!-- El mismo dibujo que el ícono de la app (scripts/visor_icono.py). -->
+          <div class="brand" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 256 256">
+              <defs>
+                <linearGradient id="brandLcd" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#8b3dff" />
+                  <stop offset="1" stop-color="#19d3e6" />
+                </linearGradient>
+              </defs>
+              <rect x="14" y="44" width="228" height="168" rx="27" fill="#3a4049" />
+              <rect x="35" y="65" width="130" height="50" rx="7" fill="url(#brandLcd)" />
+              <rect x="48" y="84" width="70" height="8" rx="4" fill="#fffd" />
+              <rect x="48" y="98" width="48" height="6" rx="3" fill="#fff8" />
+              <rect x="188" y="60" width="42" height="138" rx="11" fill="#1b1e23" />
+              <path d="M196 78h26M196 92h26M196 106h26M196 120h26M196 134h26M196 148h26M196 162h26M196 176h26" stroke="#4b525c" stroke-width="4" stroke-linecap="round" />
+              <g fill="#d5dbe1">
+                <circle cx="52" cy="176" r="16" /><circle cx="100" cy="176" r="16" /><circle cx="148" cy="176" r="16" />
+              </g>
+              <g fill="#5b636c">
+                <circle cx="52" cy="176" r="7" /><circle cx="100" cy="176" r="7" /><circle cx="148" cy="176" r="7" />
+              </g>
+            </svg>
+          </div>
+          <div>
+            <span class="eyebrow">Centro de control</span>
+            <h1>MG-50Li <small>Visor en vivo</small></h1>
+          </div>
+        </div>
+        <input
+          type="search"
+          id="search"
+          placeholder="Buscar posición o nombre"
+          aria-label="Buscar posición o nombre"
+          hidden
+        />
+        <!--COMPARE-LINK-->
+        <details class="look">
+          <summary>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2l-.4-1a1.6 1.6 0 0 1 1.5-2.2H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8z" />
+              <circle cx="7.5" cy="11" r="1.2" /><circle cx="11" cy="7.2" r="1.2" /><circle cx="15.5" cy="8.5" r="1.2" />
+            </svg>
+            Apariencia
+          </summary>
+          <div class="lookPanel">
+        <span class="micro">Chasis</span>
+        <div class="palette" role="group" aria-label="Acabado del chasis">
+          <button data-color="0" aria-label="Blanco" aria-pressed="true">
+            <i style="background: #faf9f5"></i><span>Blanco</span>
+          </button>
+          <button data-color="1" aria-label="Grafito" aria-pressed="false">
+            <i style="background: #3e464d"></i><span>Grafito</span>
+          </button>
+        </div>
+        <span class="micro">Página</span>
+        <div class="palette" role="group" aria-label="Tema de la página">
+          <button type="button" id="theme" aria-pressed="false" aria-label="Tema Noche">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+            </svg>
+            <span>Noche</span>
+          </button>
+        </div>
+          </div>
+        </details>
+      </header>
+      <div id="usbLive" hidden>
+        <span id="reading"></span>
+        <span id="lastChange" role="status"></span>
+        <a
+          href="#lcd"
+          id="lcdWindow"
+          target="_blank"
+          rel="noopener"
+          aria-label="Abrir el LCD en otra pestaña"
+          >Abrir LCD <span aria-hidden="true">↗</span></a
+        >
+        <button type="button" id="monitorToggle" aria-expanded="false" aria-controls="usbMonitor">
+          Monitor MIDI
+        </button>
+        <button type="button" id="follow">Pausar USB</button>
+        <section id="usbMonitor" aria-label="Actividad MIDI" hidden>
+          <div>
+            <strong id="monitorState"></strong>
+            <button type="button" id="clearActivity">Limpiar vista</button>
+          </div>
+          <p>
+            Mové un control a la vez. Se muestran hasta 24 cambios y mensajes recibidos por USB,
+            incluidos los que provocás desde el visor.
+          </p>
+          <ol id="activity" aria-label="Cambios recientes"></ol>
+        </section>
+      </div>
+      <section
+        id="stage"
+        aria-label="Vista 3D de la pedalera con pantalla, seis pulsadores y pedal de expresión"
+      >
+        <p id="msg" role="status">
+          <!-- Silueta de la pedalera mientras carga el modelo. -->
+          <svg class="ghost" viewBox="0 0 256 140" aria-hidden="true">
+            <rect x="4" y="8" width="248" height="124" rx="16" />
+            <rect x="22" y="22" width="78" height="44" rx="6" />
+            <rect x="196" y="18" width="44" height="104" rx="9" />
+            <circle cx="40" cy="104" r="10" /><circle cx="80" cy="104" r="10" /><circle cx="120" cy="104" r="10" /><circle cx="160" cy="104" r="10" />
+            <circle cx="132" cy="44" r="9" /><circle cx="170" cy="44" r="9" />
+          </svg>
+          <span>Preparando el modelo 3D…</span>
+        </p>
+        <div id="tip" hidden></div>
+        <div id="controlFeedback" hidden role="status"></div>
+        <button id="pedalSave" hidden>Cadena sin guardar · Guardar en la pedalera</button>
+        <div class="zoom" role="group" aria-label="Zoom de la cámara">
+          <button id="out" aria-label="Alejar">−</button
+          ><button id="home" aria-label="Restablecer cámara">
+            <svg
+              viewBox="0 0 24 24"
+              height="18"
+              width="18"
+              stroke="currentColor"
+              stroke-width="1.8"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6" />
+              <circle cx="12" cy="12" r="3" />
+            </svg></button
+          ><button id="in" aria-label="Acercar">+</button>
+        </div>
+      </section>
+      <aside id="comparison" aria-label="Comparar respaldo con especificación" hidden>
+        <div class="compareTitle">
+          <strong id="slotScene"></strong>
+          <span id="result" role="status"></span>
+        </div>
+        <label for="specFile">Especificación</label>
+        <select id="specFile"></select>
+        <div class="snapshot">Respaldo · <span id="backupFile"></span></div>
+        <p id="edited" hidden>La simulación cambió. La tabla conserva el respaldo original. Restaurá el original para volver a ver las marcas.</p>
+        <button id="allChanges" type="button" hidden>Ver toda la escena</button>
+        <div id="changes"></div>
+        <details id="warnings" hidden>
+          <summary>Advertencias de lectura</summary>
+          <p id="warningText"></p>
+        </details>
+      </aside>
+
+      <dialog id="savePedal" aria-labelledby="saveTitle">
+        <form method="dialog">
+          <strong id="saveTitle">Guardar la cadena en la MG-50Li</strong>
+          <p></p>
+          <button value="cancel" autofocus>Cancelar</button>
+          <button value="discard">Descartar cambios</button>
+          <button value="save">Guardar</button>
+        </form>
+      </dialog>
+      <dialog id="discardPreset" aria-labelledby="replaceTitle">
+        <form method="dialog">
+          <strong id="replaceTitle">Cambiar de preset en la MG-50Li</strong>
+          <p></p>
+          <button value="cancel" autofocus>Cancelar</button>
+          <button value="discard">Descartar y cambiar</button>
+        </form>
+      </dialog>
+      <div class="row nav">
+        <div class="views" role="group" aria-label="Ángulo de cámara">
+          <button data-view="0" aria-pressed="true">Perspectiva</button
+          ><button data-view="1" aria-pressed="false">Superior</button
+          ><button data-view="2" aria-pressed="false">Trasera</button
+          ><button data-view="3" aria-pressed="false">Detalle</button
+          ><button data-view="4" aria-pressed="false">Perfil</button
+          ><button data-view="5" aria-pressed="false">Frente</button
+          ><button data-view="6" aria-pressed="false">LCD</button>
+        </div>
+        <div class="hardware">
+          <button type="button" id="globalMenu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" /><circle cx="15" cy="6" r="2" /><circle cx="9" cy="12" r="2" /><circle cx="17" cy="18" r="2" /></svg>
+            Ajustes
+          </button>
+          <button id="power" type="button" aria-pressed="true">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 2v10 M6 5a9 9 0 1 0 12 0" />
+            </svg>
+            <span id="powerState" role="status">Encendida · manual</span>
+          </button>
+          <button type="button" id="rigToggle" aria-expanded="false" aria-controls="rig">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 3v5M11 3v5M5 8h8v4a4 4 0 0 1-8 0zM9 16v2a3 3 0 0 0 3 3h3a3 3 0 0 0 3-3V8" /></svg>
+            Conexiones
+          </button>
+        </div>
+      </div>
+      <section id="rig" aria-label="Conexiones traseras" hidden>
+        <div class="portsHead">
+          <span id="portCount" role="status"></span>
+          <button id="detect" type="button">Detectar por MIDI</button>
+          <button id="rearView" type="button">Ver panel trasero</button>
+          <button id="clearPorts" type="button">Borrar marcas</button>
+        </div>
+        <div id="ports"></div>
+        <p>
+          Tocá una toma para alternar entre ocupada, libre y sin confirmar. Las marcas manuales duran
+          hasta que recargues.
+        </p>
+        <p id="liveNote" role="status">
+          La detección solo observa la presencia del puerto MIDI de la MG-50Li. El resto del cableado se
+          indica a mano.
+        </p>
+      </section>
+      <section class="rack" aria-label="Preset, escena y pedal de expresión">
+        <div class="zone">
+          <label for="preset" class="micro">Preset <span id="amp"></span></label
+          ><select id="preset"></select>
+        </div>
+        <div class="zone">
+          <span class="micro">Escena</span>
+          <div class="choice" role="group" aria-label="Escena">
+            <button data-scene="1">S1</button><button data-scene="2">S2</button
+            ><button data-scene="3">S3</button>
+          </div>
+        </div>
+        <div class="zone">
+          <label for="exp" class="micro"
+            ><span id="target">EXP</span><output id="val">50 %</output></label
+          ><input
+            id="exp"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Posición del pedal de expresión"
+          />
+        </div>
+      </section>
+      <footer>
+        <div class="readout">
+          <div class="tools" role="toolbar" aria-label="Teclas del LCD">
+            <button type="button" class="tool" id="compareToggle" aria-expanded="true"
+              aria-controls="comparison" hidden>Comparar</button>
+            <button type="button" class="tool" id="lcdMode">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="9" width="6" height="6" rx="1.5" /><rect x="16" y="9" width="6" height="6" rx="1.5" /><path d="M8 12h8" /></svg>
+              <span>Ver cadena</span>
+            </button>
+            <button type="button" class="tool" id="editKey">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" /></svg>
+              Edit
+            </button>
+            <button type="button" class="tool" id="ctrlKey" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
+              CTRL / EXP
+            </button>
+            <button type="button" class="tool" id="bypassKey" hidden>Bypass</button>
+            <button type="button" class="tool" id="backKey">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6" /></svg>
+              Atrás
+            </button>
+            <button type="button" class="tool" id="saveKey">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6" /></svg>
+              Save
+            </button>
+            <select id="block" aria-label="Inspeccionar un efecto"></select>
+          </div>
+          <span id="info" aria-live="polite"></span>
+        </div>
+        <span id="status">Simulación visual · Sin audio ni escritura MIDI</span>
+      </footer>
+    </main>
+    <!--LOCAL-LIBRARY-->
+    <script>
+      /*CODE*/
+    </script>
+  </body>
+</html>

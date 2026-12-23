@@ -1,0 +1,28 @@
+{
+  "slot": "93B",
+  "name": "CURE DISINTEGRA",
+  "exp": ["RVB", "Hall", "level"],
+  "ctrl": "TAP",
+  "chain": [
+    {"block": "NG", "model": "Noise Gate", "params": {"sens": 25, "decay": 50}},
+    {"block": "EFX", "model": "Mono Octave", "params": {"sub": 65, "dry": 50, "up": 0}},
+    {"block": "AMP", "model": "Jazz Clean", "params": {"bright": 1, "gain": 35, "bass": 50, "middle": 20, "treble": 75}},
+    {"block": "IR", "model": "JC120", "params": {"level": 50, "low cut": 30, "high cut": 30, "pan": 50}},
+    {"block": "MOD", "model": "ST.Chorus", "params": {"inten.": 55, "width": 70, "rate": 30}},
+    {"block": "DLY", "model": "Digi Delay", "params": {"e.level": 30, "f.back": 30, "d.time": 40}},
+    {"block": "RVB", "model": "Hall", "params": {"decay": 70, "pre.d": 20, "liveliness": 60, "level": 35}}
+  ],
+  "scenes": {
+    "2": {
+      "models": {"EFX": {"model": "T Screamer", "params": {"drive": 45, "tone": 55, "level": 55}}},
+      "params": {"MOD": {"inten.": 45}, "DLY": {"e.level": 22, "f.back": 25}, "RVB": {"level": 40}}
+    },
+    "3": {
+      "models": {
+        "EFX": {"model": "T Screamer", "params": {"drive": 55, "tone": 55, "level": 55}},
+        "MOD": {"model": "Flanger", "params": {"level": 50, "rate": 25, "width": 60, "f.back": 45}}
+      },
+      "params": {"DLY": {"e.level": 35, "f.back": 40}, "RVB": {"decay": 85, "level": 45}}
+    }
+  }
+}

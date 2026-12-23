@@ -1,0 +1,19 @@
+{
+  "slot": "92C",
+  "name": "PP BRUMA",
+  "exp": ["DLY", "Modulation", "level"],
+  "chain": [
+    {"block": "NG", "model": "Noise Gate", "params": {"sens": 30, "decay": 40}},
+    {"block": "EFX", "model": "Red Dirt", "params": {"drive": 25, "tone": 55, "level": 60}},
+    {"block": "AMP", "model": "Brit 800", "params": {"gain": 50, "master": 55, "bass": 45, "middle": 60, "treble": 55, "pres.": 50}},
+    {"block": "IR", "model": "M1960+V30", "params": {"level": 50, "low cut": 39, "high cut": 34, "pan": 50}},
+    {"block": "MOD", "model": "ST.Chorus", "params": {"inten.": 55, "width": 60, "rate": 30}},
+    {"block": "DLY", "model": "Modulation", "params": {"time": 48, "level": 25, "mod": 40, "repeat": 30}},
+    {"block": "RVB", "model": "Plate", "params": {"decay": 50, "level": 30}}
+  ],
+  "scenes": {
+    "1": {"off": ["EFX"]},
+    "2": {"params": {"DLY": {"level": 35}}},
+    "3": {"off": ["EFX"], "params": {"AMP": {"gain": 20}, "MOD": {"inten.": 65}, "RVB": {"level": 40}}}
+  }
+}

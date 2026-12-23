@@ -1,0 +1,84 @@
+{
+  "slot": "85C",
+  "name": "GR VERDE CRUNCH",
+  "exp": [
+    "DLY",
+    "Tape Echo",
+    "level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 35,
+        "decay": 30
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Red Fuzz",
+      "params": {
+        "gain": 60,
+        "tone": 50,
+        "output": 55
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Plexi 100W",
+      "params": {
+        "normal": 45,
+        "bright": 55,
+        "bass": 50,
+        "middle": 55,
+        "treble": 55,
+        "pres.": 50
+      }
+    },
+    {
+      "block": "IR",
+      "model": "M1960+G12M",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Tape Echo",
+      "params": {
+        "time": 40,
+        "level": 20,
+        "repeat": 25
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Spring",
+      "params": {
+        "decay": 40,
+        "level": 22
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "EFX"
+      ]
+    },
+    "3": {
+      "params": {
+        "EFX": {
+          "gain": 75
+        },
+        "DLY": {
+          "level": 30
+        }
+      }
+    }
+  }
+}

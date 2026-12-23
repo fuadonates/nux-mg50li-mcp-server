@@ -1,0 +1,91 @@
+{
+  "slot": "45C",
+  "name": "BOSS VB-2",
+  "preset_volume_db": 0,
+  "ctrl": "TAP",
+  "exp": [
+    "RVB",
+    "Room",
+    "level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 45
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Dist One",
+      "params": {
+        "level": 50,
+        "tone": 50,
+        "drive": 55
+      },
+      "enabled": false
+    },
+    {
+      "block": "AMP",
+      "model": "Deluxe Rvb",
+      "params": {
+        "gain": 30,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FDeluxe112+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 37,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Vibrator",
+      "params": {
+        "rate": 30,
+        "depth": 40
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Room",
+      "params": {
+        "decay": 35,
+        "tone": 50,
+        "level": 20
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "MOD": {
+          "rate": 60,
+          "depth": 60
+        }
+      }
+    },
+    "3": {
+      "on": [
+        "EFX"
+      ],
+      "params": {
+        "MOD": {
+          "rate": 20,
+          "depth": 35
+        },
+        "RVB": {
+          "decay": 60
+        }
+      }
+    }
+  }
+}

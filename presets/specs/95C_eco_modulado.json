@@ -1,0 +1,78 @@
+{
+  "slot": "95C",
+  "name": "DL MODULADO",
+  "exp": [
+    "DLY",
+    "Modulation",
+    "mod"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 15,
+        "decay": 50
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Deluxe Rvb",
+      "params": {
+        "gain": 30,
+        "bass": 40,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FDeluxe112+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Modulation",
+      "params": {
+        "time": 50,
+        "level": 35,
+        "mod": 50,
+        "repeat": 40
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 70,
+        "pre.d": 30,
+        "liveliness": 50,
+        "level": 35
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "DLY": {
+          "mod": 70
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "DLY": {
+          "repeat": 60,
+          "level": 45
+        },
+        "RVB": {
+          "level": 45
+        }
+      }
+    }
+  }
+}

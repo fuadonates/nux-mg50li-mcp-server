@@ -1,0 +1,96 @@
+{
+  "slot": "96A",
+  "name": "CH CRISTAL 80",
+  "exp": [
+    "MOD",
+    "CE-1",
+    "rate"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 45
+      }
+    },
+    {
+      "block": "CMP",
+      "model": "Studio Comp",
+      "params": {
+        "thr": 45,
+        "ratio": 45,
+        "gain": 50,
+        "release": 45
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Jazz Clean",
+      "params": {
+        "bright": 1,
+        "gain": 30,
+        "bass": 45,
+        "middle": 50,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "JC120",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "CE-1",
+      "params": {
+        "inten.": 60,
+        "depth": 50,
+        "rate": 35
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "params": {
+        "e.level": 20,
+        "f.back": 25,
+        "d.time": 30
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Room",
+      "params": {
+        "decay": 35,
+        "tone": 55,
+        "level": 20
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "DLY": {
+          "e.level": 30
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "MOD": {
+          "depth": 70
+        },
+        "DLY": {
+          "f.back": 40
+        }
+      }
+    }
+  }
+}

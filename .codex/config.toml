@@ -1,0 +1,4 @@
+# Los procesos de desarrollo usan el entorno del clon.
+[shell_environment_policy.set]
+UV_PROJECT_ENVIRONMENT = ".venv"
+PYTHONUTF8 = "1"

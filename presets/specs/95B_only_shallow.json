@@ -1,0 +1,127 @@
+{
+  "slot": "95B",
+  "name": "MBV ONLY SHALLOW",
+  "exp": [
+    "DLY",
+    "Reverse",
+    "mix"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 35,
+        "decay": 40
+      }
+    },
+    {
+      "block": "DIV",
+      "params": {
+        "a level": 100,
+        "b level": 100
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Plexi 100W",
+      "params": {
+        "normal": 50,
+        "bright": 70,
+        "bass": 50,
+        "middle": 60,
+        "treble": 60,
+        "pres.": 50
+      }
+    },
+    {
+      "block": "IR",
+      "model": "M1960+G12M",
+      "params": {
+        "level": 50,
+        "low cut": 35,
+        "high cut": 35,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Tremolo",
+      "params": {
+        "rate": 65,
+        "depth": 85
+      }
+    },
+    {
+      "block": "MIX",
+      "params": {
+        "a level": 100,
+        "a pan": 15,
+        "b level": 100,
+        "b pan": 85
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Reverse",
+      "enabled": false,
+      "params": {
+        "time": 45,
+        "mix": 35,
+        "f.back": 30
+      }
+    }
+  ],
+  "branch_b": [
+    {
+      "block": "AMP",
+      "model": "Class A30",
+      "params": {
+        "gain": 65,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "AC30+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 35,
+        "high cut": 35,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Tremolo",
+      "params": {
+        "rate": 40,
+        "depth": 85
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "off": [
+        "MOD",
+        "MOD2"
+      ],
+      "on": [
+        "DLY"
+      ]
+    },
+    "3": {
+      "on": [
+        "DLY"
+      ],
+      "params": {
+        "DLY": {
+          "mix": 50,
+          "f.back": 45
+        }
+      }
+    }
+  }
+}

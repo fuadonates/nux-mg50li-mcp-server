@@ -1,0 +1,84 @@
+{
+  "slot": "94A",
+  "name": "CEREMONIA",
+  "exp": [
+    "MOD",
+    "Phaser 100",
+    "speed"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 45
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Vib King",
+      "params": {
+        "gain": 35,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FSuperRvb410+CTS",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Phaser 100",
+      "params": {
+        "intensity": 35,
+        "speed": 20
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Analog Delay",
+      "params": {
+        "repeat": 35,
+        "echo": 30,
+        "inten.": 30
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Plate",
+      "params": {
+        "decay": 45,
+        "level": 28
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "MOD"
+      ]
+    },
+    "3": {
+      "params": {
+        "AMP": {
+          "gain": 50
+        },
+        "DLY": {
+          "echo": 45,
+          "inten.": 38
+        },
+        "RVB": {
+          "level": 38
+        }
+      }
+    }
+  }
+}

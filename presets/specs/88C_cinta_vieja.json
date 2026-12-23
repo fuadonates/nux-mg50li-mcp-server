@@ -1,0 +1,74 @@
+{
+  "slot": "88C",
+  "name": "DL CINTA VIEJA",
+  "exp": [
+    "DLY",
+    "Tape Echo",
+    "repeat"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 45
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Twin Rvb",
+      "params": {
+        "bright": 1,
+        "gain": 30,
+        "bass": 45,
+        "middle": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FTwinRvb+JenC12K",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Tape Echo",
+      "params": {
+        "time": 45,
+        "level": 35,
+        "repeat": 35
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Spring",
+      "params": {
+        "decay": 55,
+        "level": 35
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "DLY": {
+          "repeat": 55
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "DLY": {
+          "repeat": 70,
+          "level": 45
+        }
+      }
+    }
+  }
+}

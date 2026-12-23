@@ -1,0 +1,25 @@
+{
+  "slot": "99C",
+  "name": "JC AC DOBLE",
+  "exp": ["RVB", "Hall", "level"],
+  "ctrl": "TAP",
+  "chain": [
+    {"block": "NG", "model": "Noise Gate", "params": {"sens": 25, "decay": 50}},
+    {"block": "DIV", "params": {"a level": 100, "b level": 85}},
+    {"block": "AMP", "model": "Jazz Clean", "params": {"gain": 35, "bass": 40, "middle": 50, "treble": 60}},
+    {"block": "IR", "model": "JC120", "params": {"level": 50, "pan": 30}},
+    {"block": "MIX", "params": {"a level": 100, "a pan": 30, "b level": 100, "b pan": 70}},
+    {"block": "MOD", "model": "CE-2", "params": {"rate": 30, "depth": 45}},
+    {"block": "DLY", "model": "Digi Delay", "params": {"e.level": 30, "f.back": 35, "d.time": 45}},
+    {"block": "RVB", "model": "Hall", "params": {"decay": 55, "level": 35}}
+  ],
+  "branch_b": [
+    {"block": "AMP", "model": "Class A30", "params": {"gain": 55, "bass": 45, "treble": 55}},
+    {"block": "IR", "model": "AC30+AlnicoBlue", "params": {"level": 50, "pan": 70}}
+  ],
+  "scenes": {
+    "1": {"off": ["MOD"]},
+    "2": {"params": {"DIV": {"b level": 0}}},
+    "3": {"params": {"AMP2": {"gain": 75}, "RVB": {"level": 50}, "DLY": {"e.level": 40}}}
+  }
+}

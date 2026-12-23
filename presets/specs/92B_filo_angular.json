@@ -1,0 +1,20 @@
+{
+  "slot": "92B",
+  "name": "PP FILO ANGULAR",
+  "exp": ["AMP", "Class A15", "gain"],
+  "chain": [
+    {"block": "NG", "model": "Noise Gate", "params": {"sens": 25, "decay": 30}},
+    {"block": "CMP", "model": "Studio Comp", "params": {"thr": 45, "ratio": 45, "gain": 50, "release": 40}},
+    {"block": "EFX", "model": "AC Boost", "params": {"gain": 25, "vol": 55, "bass": 40, "treble": 65}},
+    {"block": "AMP", "model": "Class A15", "params": {"gain": 35}},
+    {"block": "IR", "model": "AC15+AlnicoSilver", "params": {"level": 50, "low cut": 47, "high cut": 43, "pan": 50}},
+    {"block": "EQ", "model": "6-Band EQ", "params": {"100": 45, "220": 47, "500": 50, "1.2k": 50, "2.6k": 55, "6.4k": 53, "level": 50}},
+    {"block": "DLY", "model": "Analog Delay", "params": {"repeat": 15, "echo": 10, "inten.": 20}},
+    {"block": "RVB", "model": "Room", "params": {"decay": 25, "tone": 60, "level": 20}}
+  ],
+  "scenes": {
+    "1": {"off": ["EFX", "DLY"]},
+    "2": {"off": ["DLY"], "params": {"AMP": {"gain": 45}}},
+    "3": {"params": {"RVB": {"level": 30}}}
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "slot": "87A",
+  "name": "RK BRITANICO",
+  "exp": [
+    "DLY",
+    "Digi Delay",
+    "e.level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 35,
+        "decay": 30
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Brit 800",
+      "params": {
+        "gain": 55,
+        "master": 50,
+        "bass": 55,
+        "middle": 60,
+        "treble": 55,
+        "pres.": 50
+      }
+    },
+    {
+      "block": "IR",
+      "model": "M1960+V30",
+      "params": {
+        "level": 50,
+        "low cut": 39,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "EQ",
+      "model": "6-Band EQ",
+      "params": {
+        "100": 50,
+        "220": 50,
+        "500": 50,
+        "1.2k": 50,
+        "2.6k": 50,
+        "6.4k": 50,
+        "level": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "params": {
+        "e.level": 18,
+        "f.back": 25,
+        "d.time": 40
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 45,
+        "pre.d": 20,
+        "liveliness": 40,
+        "level": 22
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "DLY"
+      ]
+    },
+    "2": {
+      "params": {
+        "AMP": {
+          "gain": 70
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "AMP": {
+          "gain": 70
+        },
+        "EQ": {
+          "level": 58,
+          "1.2k": 56
+        },
+        "DLY": {
+          "e.level": 28
+        }
+      }
+    }
+  }
+}

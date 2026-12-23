@@ -1,0 +1,105 @@
+{
+  "slot": "84A",
+  "name": "INTERPOL OBST 1",
+  "exp": [
+    "DLY",
+    "Digi Delay",
+    "e.level"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 25,
+        "decay": 45
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Dist One",
+      "enabled": false,
+      "params": {
+        "level": 50,
+        "tone": 55,
+        "drive": 55
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Twin Rvb",
+      "params": {
+        "bright": 1,
+        "gain": 45,
+        "bass": 40,
+        "middle": 55,
+        "treble": 60
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FTwinRvb+JenC12K",
+      "params": {
+        "level": 50,
+        "low cut": 40,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "params": {
+        "e.level": 20,
+        "f.back": 20,
+        "d.time": 30
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Plate",
+      "params": {
+        "decay": 45,
+        "level": 25
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "on": [
+        "EFX"
+      ],
+      "params": {
+        "EFX": {
+          "level": 22
+        }
+      }
+    },
+    "3": {
+      "on": [
+        "EFX"
+      ],
+      "params": {
+        "EFX": {
+          "drive": 70,
+          "level": 20
+        },
+        "DLY": {
+          "e.level": 30,
+          "f.back": 35
+        },
+        "RVB": {
+          "level": 32
+        }
+      }
+    },
+    "1": {
+      "params": {
+        "IR": {
+          "level": 61
+        }
+      }
+    }
+  }
+}

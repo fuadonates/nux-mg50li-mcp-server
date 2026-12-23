@@ -1,0 +1,135 @@
+{
+  "slot": "96C",
+  "name": "HEAVEN LV ST",
+  "exp": [
+    "RVB",
+    "Hall",
+    "level"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 60
+      }
+    },
+    {
+      "block": "CMP",
+      "model": "Rose Comp",
+      "params": {
+        "sustain": 40,
+        "level": 55
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Blues Drv",
+      "enabled": false,
+      "params": {
+        "level": 50,
+        "tone": 55,
+        "gain": 40
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Plexi 45",
+      "params": {
+        "normal": 30,
+        "bright": 35,
+        "bass": 45,
+        "middle": 50,
+        "treble": 60,
+        "pres.": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "M1974+G12M",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "ST.Chorus",
+      "params": {
+        "rate": 35,
+        "inten.": 60,
+        "width": 80
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Stereo Delay",
+      "params": {
+        "l.level": 35,
+        "l.repeat": 40,
+        "l.time": 45,
+        "r.level": 6,
+        "r.time": 60,
+        "r.repeat": 50
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 80,
+        "pre.d": 30,
+        "liveliness": 60,
+        "level": 45
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "models": {
+        "MOD": {
+          "model": "Flanger",
+          "params": {
+            "level": 40,
+            "rate": 20,
+            "width": 55,
+            "f.back": 40
+          }
+        }
+      },
+      "params": {
+        "DLY": {
+          "l.level": 40,
+          "l.repeat": 45,
+          "r.repeat": 55
+        }
+      }
+    },
+    "3": {
+      "on": [
+        "EFX"
+      ],
+      "off": [
+        "CMP"
+      ],
+      "params": {
+        "MOD": {
+          "inten.": 45
+        },
+        "DLY": {
+          "l.level": 40,
+          "l.repeat": 50,
+          "r.repeat": 60
+        },
+        "RVB": {
+          "decay": 95,
+          "level": 55
+        }
+      }
+    }
+  }
+}

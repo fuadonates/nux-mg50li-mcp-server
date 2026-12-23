@@ -1,0 +1,92 @@
+{
+  "slot": "98B",
+  "name": "JAMC PSYCHOCANDY",
+  "exp": [
+    "EFX",
+    "Eat Dist",
+    "filter"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 30,
+        "decay": 40
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Eat Dist",
+      "params": {
+        "distortion": 75,
+        "filter": 45,
+        "volume": 55
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Class A15",
+      "params": {
+        "gain": 40
+      }
+    },
+    {
+      "block": "IR",
+      "model": "AC15+AlnicoSilver",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Tape Echo",
+      "params": {
+        "time": 20,
+        "level": 25,
+        "repeat": 15
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Spring",
+      "params": {
+        "decay": 60,
+        "level": 40
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "off": [
+        "EFX"
+      ],
+      "params": {
+        "IR": {
+          "level": 65
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "EFX": {
+          "distortion": 95,
+          "volume": 28
+        },
+        "RVB": {
+          "level": 55
+        }
+      }
+    },
+    "1": {
+      "params": {
+        "EFX": {
+          "volume": 29
+        }
+      }
+    }
+  }
+}

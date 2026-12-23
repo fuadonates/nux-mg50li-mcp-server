@@ -1,0 +1,105 @@
+{
+  "slot": "90B",
+  "name": "CATEDRAL ST",
+  "exp": [
+    "RVB",
+    "Shimmer",
+    "mix"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 18,
+        "decay": 47
+      }
+    },
+    {
+      "block": "CMP",
+      "model": "Studio Comp",
+      "params": {
+        "thr": 43,
+        "ratio": 31,
+        "gain": 54,
+        "release": 47
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Deluxe Rvb",
+      "params": {
+        "inputs": 0,
+        "gain": 27,
+        "bass": 37,
+        "treble": 58
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FDeluxe112+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 36,
+        "high cut": 34
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "ST.Chorus",
+      "params": {
+        "rate": 22,
+        "inten.": 41,
+        "width": 80
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Stereo Delay",
+      "params": {
+        "l.level": 33,
+        "l.repeat": 42,
+        "l.time": 41,
+        "r.level": 6,
+        "r.time": 55,
+        "r.repeat": 52
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Shimmer",
+      "params": {
+        "mix": 42,
+        "decay": 82,
+        "shim": 51
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "off": [
+        "MOD",
+        "RVB"
+      ],
+      "params": {
+        "DLY": {
+          "l.level": 23
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "AMP": {
+          "gain": 38
+        },
+        "DLY": {
+          "l.repeat": 62,
+          "r.repeat": 72
+        },
+        "RVB": {
+          "mix": 54
+        }
+      }
+    }
+  }
+}

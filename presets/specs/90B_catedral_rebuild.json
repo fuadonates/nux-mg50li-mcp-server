@@ -1,0 +1,11 @@
+{"slot":"90B","name":"GZ CATEDRAL","exp":["RVB","Shimmer","mix"],
+ "chain":[
+  {"block":"NG","model":"Noise Gate","params":{"sens":18,"decay":47}},
+  {"block":"CMP","model":"Studio Comp","params":{"thr":43,"ratio":31,"gain":54,"release":47}},
+  {"block":"AMP","model":"Deluxe Rvb","params":{"inputs":0,"gain":27,"bass":37,"treble":58}},
+  {"block":"IR","model":"FDeluxe112+AlnicoBlue","params":{"level":50,"low cut":36,"high cut":34}},
+  {"block":"MOD","model":"CE-2","params":{"rate":22,"depth":41}},
+  {"block":"DLY","model":"Digi Delay","params":{"e.level":33,"f.back":42,"d.time":41}},
+  {"block":"RVB","model":"Shimmer","params":{"mix":42,"decay":82,"shim":51}}],
+ "scenes":{"2":{"off":["MOD","RVB"],"params":{"DLY":{"e.level":23}}},
+           "3":{"params":{"AMP":{"gain":38},"DLY":{"f.back":62},"RVB":{"mix":54}}}}}

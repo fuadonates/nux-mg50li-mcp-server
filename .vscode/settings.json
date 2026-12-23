@@ -1,0 +1,28 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+  "python.analysis.extraPaths": ["./src"],
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests"],
+  "terminal.integrated.env.windows": {
+    "UV_PROJECT_ENVIRONMENT": ".venv",
+    "PYTHONUTF8": "1"
+  },
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/.ci-local/**": true,
+    "**/.cache/**": true,
+    "**/__pycache__/**": true
+  },
+  "search.exclude": {
+    "**/.venv": true,
+    "**/.ci-local": true,
+    "**/.cache": true,
+    "**/htmlcov": true
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.rulers": [100]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "slot": "86C",
+  "name": "RK CLASICO 70",
+  "exp": [
+    "DLY",
+    "Analog Delay",
+    "inten."
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 30,
+        "decay": 30
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "T Screamer",
+      "params": {
+        "drive": 30,
+        "tone": 55,
+        "level": 65
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Plexi 45",
+      "params": {
+        "normal": 40,
+        "bright": 60,
+        "bass": 50,
+        "middle": 60,
+        "treble": 60,
+        "pres.": 50
+      }
+    },
+    {
+      "block": "IR",
+      "model": "M1960+G12M",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Analog Delay",
+      "params": {
+        "repeat": 35,
+        "echo": 25,
+        "inten.": 22
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Plate",
+      "params": {
+        "decay": 35,
+        "level": 20
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "EFX",
+        "DLY"
+      ]
+    },
+    "2": {
+      "off": [
+        "DLY"
+      ]
+    }
+  }
+}

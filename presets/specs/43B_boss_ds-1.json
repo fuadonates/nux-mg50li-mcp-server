@@ -1,0 +1,89 @@
+{
+  "slot": "43B",
+  "name": "BOSS DS-1",
+  "preset_volume_db": 0,
+  "ctrl": "TAP",
+  "exp": [
+    "RVB",
+    "Room",
+    "level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 45
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Dist One",
+      "params": {
+        "level": 50,
+        "tone": 50,
+        "drive": 45
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Deluxe Rvb",
+      "params": {
+        "gain": 30,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FDeluxe112+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 37,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "params": {
+        "e.level": 30,
+        "f.back": 35,
+        "d.time": 40
+      },
+      "enabled": false
+    },
+    {
+      "block": "RVB",
+      "model": "Room",
+      "params": {
+        "decay": 35,
+        "tone": 50,
+        "level": 20
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "EFX": {
+          "drive": 75,
+          "tone": 35
+        }
+      }
+    },
+    "3": {
+      "on": [
+        "DLY"
+      ],
+      "params": {
+        "EFX": {
+          "drive": 60,
+          "tone": 65
+        }
+      }
+    }
+  }
+}

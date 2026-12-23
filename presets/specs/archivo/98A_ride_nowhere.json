@@ -1,0 +1,96 @@
+{
+  "slot": "98A",
+  "name": "RIDE NOWHERE",
+  "exp": [
+    "MOD",
+    "Phaser 100",
+    "speed"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 30,
+        "decay": 35
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Red Fuzz",
+      "params": {
+        "gain": 65,
+        "tone": 55,
+        "output": 55
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Match D30",
+      "params": {
+        "gain": 40,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "Match412+G12H30",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 28,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Phaser 100",
+      "params": {
+        "intensity": 40,
+        "speed": 25
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "params": {
+        "e.level": 25,
+        "f.back": 40,
+        "d.time": 45
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 75,
+        "pre.d": 30,
+        "liveliness": 50,
+        "level": 38
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "EFX"
+      ]
+    },
+    "2": {
+      "off": [
+        "MOD"
+      ]
+    },
+    "3": {
+      "params": {
+        "DLY": {
+          "f.back": 55
+        },
+        "RVB": {
+          "level": 48
+        }
+      }
+    }
+  }
+}

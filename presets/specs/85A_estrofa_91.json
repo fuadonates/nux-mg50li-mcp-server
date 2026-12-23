@@ -1,0 +1,92 @@
+{
+  "slot": "85A",
+  "name": "GR ESTROFA 91",
+  "exp": [
+    "EFX",
+    "Dist One",
+    "drive"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 40,
+        "decay": 30
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Dist One",
+      "params": {
+        "level": 55,
+        "tone": 45,
+        "drive": 70
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Twin Rvb",
+      "params": {
+        "bright": 0,
+        "gain": 35,
+        "bass": 50,
+        "middle": 50,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FTwinRvb+JenC12K",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "CE-1",
+      "params": {
+        "inten.": 50,
+        "depth": 55,
+        "rate": 30
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Room",
+      "params": {
+        "decay": 30,
+        "tone": 50,
+        "level": 20
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "EFX"
+      ]
+    },
+    "2": {
+      "off": [
+        "MOD"
+      ]
+    },
+    "3": {
+      "off": [
+        "MOD"
+      ],
+      "params": {
+        "EFX": {
+          "drive": 85
+        },
+        "RVB": {
+          "level": 30
+        }
+      }
+    }
+  }
+}

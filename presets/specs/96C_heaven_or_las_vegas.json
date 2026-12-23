@@ -1,0 +1,129 @@
+{
+  "slot": "96C",
+  "name": "CT HEAVEN LV",
+  "exp": [
+    "RVB",
+    "Hall",
+    "level"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 60
+      }
+    },
+    {
+      "block": "CMP",
+      "model": "Rose Comp",
+      "params": {
+        "sustain": 40,
+        "level": 55
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Blues Drv",
+      "enabled": false,
+      "params": {
+        "level": 50,
+        "tone": 55,
+        "gain": 40
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Plexi 45",
+      "params": {
+        "normal": 30,
+        "bright": 35,
+        "bass": 45,
+        "middle": 50,
+        "treble": 60,
+        "pres.": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "M1974+G12M",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "CE-2",
+      "params": {
+        "rate": 35,
+        "depth": 60
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "params": {
+        "e.level": 35,
+        "f.back": 40,
+        "d.time": 45
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 80,
+        "pre.d": 30,
+        "liveliness": 60,
+        "level": 45
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "models": {
+        "MOD": {
+          "model": "Flanger",
+          "params": {
+            "level": 40,
+            "rate": 20,
+            "width": 55,
+            "f.back": 40
+          }
+        }
+      },
+      "params": {
+        "DLY": {
+          "e.level": 40,
+          "f.back": 45
+        }
+      }
+    },
+    "3": {
+      "on": [
+        "EFX"
+      ],
+      "off": [
+        "CMP"
+      ],
+      "params": {
+        "MOD": {
+          "depth": 45
+        },
+        "DLY": {
+          "e.level": 40,
+          "f.back": 50
+        },
+        "RVB": {
+          "decay": 95,
+          "level": 55
+        }
+      }
+    }
+  }
+}

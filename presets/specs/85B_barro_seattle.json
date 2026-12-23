@@ -1,0 +1,102 @@
+{
+  "slot": "85B",
+  "name": "GR SEATTLE",
+  "exp": [
+    "MOD",
+    "Phaser 90",
+    "speed"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 45,
+        "decay": 30
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Dual Rect",
+      "params": {
+        "gain": 55,
+        "master": 50,
+        "bass": 60,
+        "middle": 45,
+        "treble": 50,
+        "pres.": 45
+      }
+    },
+    {
+      "block": "IR",
+      "model": "MBOS412+V30",
+      "params": {
+        "level": 50,
+        "low cut": 40,
+        "high cut": 28,
+        "pan": 50
+      }
+    },
+    {
+      "block": "EQ",
+      "model": "6-Band EQ",
+      "params": {
+        "100": 55,
+        "220": 52,
+        "500": 45,
+        "1.2k": 52,
+        "2.6k": 52,
+        "6.4k": 48,
+        "level": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Phaser 90",
+      "params": {
+        "speed": 25
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Analog Delay",
+      "params": {
+        "repeat": 30,
+        "echo": 20,
+        "inten.": 20
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Room",
+      "params": {
+        "decay": 35,
+        "tone": 45,
+        "level": 18
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "MOD",
+        "DLY"
+      ]
+    },
+    "2": {
+      "off": [
+        "DLY"
+      ]
+    },
+    "3": {
+      "off": [
+        "MOD"
+      ],
+      "params": {
+        "AMP": {
+          "gain": 65
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "slot": "89B",
+  "name": "DL PING PONG",
+  "exp": [
+    "DLY",
+    "Pan Delay",
+    "d.level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 15,
+        "decay": 50
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Jazz Clean",
+      "params": {
+        "bright": 1,
+        "gain": 30,
+        "bass": 45,
+        "middle": 50,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "JC120",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Pan Delay",
+      "params": {
+        "time": 45,
+        "repeat": 40,
+        "d.level": 35
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Plate",
+      "params": {
+        "decay": 50,
+        "level": 30
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "DLY": {
+          "repeat": 55
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "DLY": {
+          "d.level": 50
+        },
+        "RVB": {
+          "level": 40
+        }
+      }
+    }
+  }
+}

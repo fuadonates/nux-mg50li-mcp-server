@@ -1,0 +1,96 @@
+{
+  "slot": "89A",
+  "name": "DL ANALOGO LEAD",
+  "exp": [
+    "DLY",
+    "Analog Delay",
+    "inten."
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 30,
+        "decay": 40
+      }
+    },
+    {
+      "block": "CMP",
+      "model": "Rose Comp",
+      "params": {
+        "sustain": 35,
+        "level": 55
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "T Screamer",
+      "params": {
+        "drive": 40,
+        "tone": 55,
+        "level": 60
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Hiwire",
+      "params": {
+        "normal": 50,
+        "bright": 50,
+        "bass": 50,
+        "middle": 55,
+        "treble": 55,
+        "master": 50,
+        "pres.": 50
+      }
+    },
+    {
+      "block": "IR",
+      "model": "Hiwa412+Fane",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Analog Delay",
+      "params": {
+        "repeat": 55,
+        "echo": 40,
+        "inten.": 35
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 65,
+        "pre.d": 30,
+        "liveliness": 45,
+        "level": 30
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "EFX"
+      ]
+    },
+    "3": {
+      "params": {
+        "DLY": {
+          "echo": 55,
+          "inten.": 45
+        },
+        "RVB": {
+          "level": 40
+        }
+      }
+    }
+  }
+}

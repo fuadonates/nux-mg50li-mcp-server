@@ -1,0 +1,76 @@
+{
+  "slot": "46B",
+  "name": "BOSS DD-3",
+  "preset_volume_db": 0,
+  "ctrl": "TAP",
+  "exp": [
+    "DLY",
+    "Digi Delay",
+    "e.level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 45
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Deluxe Rvb",
+      "params": {
+        "gain": 30,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FDeluxe112+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 37,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "params": {
+        "e.level": 38,
+        "f.back": 15,
+        "d.time": 12
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Room",
+      "params": {
+        "decay": 35,
+        "tone": 50,
+        "level": 20
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "DLY": {
+          "d.time": 40,
+          "f.back": 35
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "DLY": {
+          "d.time": 75,
+          "f.back": 60
+        }
+      }
+    }
+  }
+}

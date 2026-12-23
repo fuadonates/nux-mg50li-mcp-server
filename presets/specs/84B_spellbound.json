@@ -1,0 +1,114 @@
+{
+  "slot": "84B",
+  "name": "SIOUXSIE SPELL",
+  "exp": [
+    "MOD",
+    "Flanger",
+    "rate"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 15,
+        "decay": 50
+      }
+    },
+    {
+      "block": "CMP",
+      "model": "Rose Comp",
+      "params": {
+        "sustain": 45,
+        "level": 15
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Jazz Clean",
+      "params": {
+        "bright": 1,
+        "gain": 35,
+        "bass": 40,
+        "middle": 55,
+        "treble": 60
+      }
+    },
+    {
+      "block": "IR",
+      "model": "JC120",
+      "params": {
+        "level": 50,
+        "low cut": 40,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Flanger",
+      "params": {
+        "level": 50,
+        "rate": 25,
+        "width": 60,
+        "f.back": 45
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Analog Delay",
+      "params": {
+        "repeat": 35,
+        "echo": 25,
+        "inten.": 20
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Room",
+      "params": {
+        "decay": 40,
+        "tone": 55,
+        "level": 20
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "MOD": {
+          "width": 75,
+          "f.back": 65
+        },
+        "IR": {
+          "level": 45
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "AMP": {
+          "gain": 50
+        },
+        "DLY": {
+          "echo": 35,
+          "inten.": 30
+        },
+        "RVB": {
+          "level": 30
+        },
+        "IR": {
+          "level": 22
+        }
+      }
+    },
+    "1": {
+      "params": {
+        "IR": {
+          "level": 45
+        }
+      }
+    }
+  }
+}

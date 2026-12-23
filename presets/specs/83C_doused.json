@@ -1,0 +1,113 @@
+{
+  "slot": "83C",
+  "name": "DIIV DOUSED",
+  "exp": [
+    "MOD",
+    "CE-2",
+    "depth"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 50
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "T Screamer",
+      "enabled": false,
+      "params": {
+        "drive": 45,
+        "tone": 55,
+        "level": 50
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Princetone",
+      "params": {
+        "gain": 40,
+        "bass": 40,
+        "treble": 60
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FPrince112+Ten30",
+      "params": {
+        "level": 50,
+        "low cut": 40,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "CE-2",
+      "params": {
+        "rate": 40,
+        "depth": 60
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "params": {
+        "e.level": 25,
+        "f.back": 30,
+        "d.time": 35
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 55,
+        "pre.d": 20,
+        "liveliness": 50,
+        "level": 25
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "on": [
+        "EFX"
+      ],
+      "params": {
+        "EFX": {
+          "level": 41
+        }
+      }
+    },
+    "3": {
+      "on": [
+        "EFX"
+      ],
+      "params": {
+        "EFX": {
+          "drive": 70,
+          "level": 35
+        },
+        "DLY": {
+          "e.level": 32,
+          "f.back": 40
+        },
+        "RVB": {
+          "level": 35
+        }
+      }
+    },
+    "1": {
+      "params": {
+        "IR": {
+          "level": 75
+        }
+      }
+    }
+  }
+}

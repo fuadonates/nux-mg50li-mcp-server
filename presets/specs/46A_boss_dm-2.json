@@ -1,0 +1,76 @@
+{
+  "slot": "46A",
+  "name": "BOSS DM-2",
+  "preset_volume_db": 0,
+  "ctrl": "TAP",
+  "exp": [
+    "DLY",
+    "Analog Delay",
+    "inten."
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 45
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Deluxe Rvb",
+      "params": {
+        "gain": 30,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FDeluxe112+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 37,
+        "high cut": 32,
+        "pan": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Analog Delay",
+      "params": {
+        "repeat": 15,
+        "echo": 20,
+        "inten.": 38
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Room",
+      "params": {
+        "decay": 35,
+        "tone": 50,
+        "level": 20
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "DLY": {
+          "repeat": 45,
+          "echo": 35
+        }
+      }
+    },
+    "3": {
+      "params": {
+        "DLY": {
+          "repeat": 75,
+          "echo": 70
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "slot": "86B",
+  "name": "GR LODO SUCIO",
+  "exp": [
+    "MOD",
+    "Flanger",
+    "rate"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 50,
+        "decay": 30
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "90s' Heavy Dist",
+      "params": {
+        "level": 55,
+        "bass": 60,
+        "treble": 45,
+        "dist": 70
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Fireman HBE",
+      "params": {
+        "gain": 40,
+        "master": 50,
+        "bass": 55,
+        "middle": 45,
+        "treble": 50,
+        "pres.": 45
+      }
+    },
+    {
+      "block": "IR",
+      "model": "Fire412+M75",
+      "params": {
+        "level": 50,
+        "low cut": 40,
+        "high cut": 27,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Flanger",
+      "params": {
+        "level": 50,
+        "rate": 25,
+        "width": 60,
+        "f.back": 40
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Room",
+      "params": {
+        "decay": 30,
+        "tone": 45,
+        "level": 15
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "MOD"
+      ]
+    },
+    "3": {
+      "off": [
+        "MOD"
+      ],
+      "params": {
+        "EFX": {
+          "dist": 85
+        }
+      }
+    }
+  }
+}

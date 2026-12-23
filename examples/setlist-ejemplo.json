@@ -1,0 +1,61 @@
+{
+  "title": "Ensayo de ejemplo",
+  "date": "2026-12-20",
+  "notes": "Plantilla: cambia canciones, presets y partes. Afinación estándar.",
+  "songs": [
+    {
+      "title": "Alison (Slowdive)",
+      "preset": "97C",
+      "preset_name": "SLOWDIVE ALISON",
+      "bpm": 74,
+      "sections": [
+        {"name": "Intro", "scene": 1},
+        {"name": "Verso", "scene": 1},
+        {"name": "Coro", "scene": 2},
+        {"name": "Final", "scene": 3, "note": "EXP a fondo"}
+      ]
+    },
+    {
+      "title": "Only Shallow (My Bloody Valentine)",
+      "preset": "95B",
+      "preset_name": "MBV ONLY SHALLOW",
+      "bpm": 126,
+      "sections": [
+        {"name": "Riff", "scene": 1},
+        {"name": "Verso", "scene": 2},
+        {"name": "Lead", "scene": 3, "note": "trémolo del brazo"}
+      ]
+    },
+    {
+      "title": "Vapour Trail (Ride)",
+      "preset": "98A",
+      "preset_name": "RIDE VAPOUR",
+      "bpm": 132,
+      "sections": [
+        {"name": "Arpegio", "scene": 1},
+        {"name": "Coro", "scene": 2},
+        {"name": "Final", "scene": 3}
+      ]
+    },
+    {
+      "title": "Just Like Honey (The Jesus and Mary Chain)",
+      "preset": "98B",
+      "preset_name": "JAMC PSYCHOCANDY",
+      "bpm": 92,
+      "sections": [
+        {"name": "Verso", "scene": 2},
+        {"name": "Coro", "scene": 1}
+      ]
+    },
+    {
+      "title": "Damaged Goods (Gang of Four)",
+      "preset": "92B",
+      "preset_name": "PP FILO ANGULAR",
+      "bpm": 144,
+      "sections": [
+        {"name": "Verso", "scene": 1},
+        {"name": "Coro", "scene": 2}
+      ]
+    }
+  ]
+}

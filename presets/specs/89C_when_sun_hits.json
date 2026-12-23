@@ -1,0 +1,34 @@
+{
+  "slot": "89C",
+  "name": "SUN HITS",
+  "exp": ["DLY", "Digi Delay", "e.level"],
+  "ctrl": "TAP",
+  "chain": [
+    {"block": "NG", "model": "Noise Gate", "params": {"sens": 20, "decay": 60}},
+    {"block": "CMP", "model": "Rose Comp", "params": {"sustain": 45, "level": 55}},
+    {"block": "EFX", "model": "Muff Fuzz", "enabled": false, "params": {"volume": 45, "tone": 40, "sustain": 75}},
+    {"block": "AMP", "model": "Twin Rvb", "params": {"bright": 0, "gain": 30, "bass": 45, "middle": 45, "treble": 55}},
+    {"block": "IR", "model": "FTwinRvb+JenC12K", "params": {"level": 50, "low cut": 37, "high cut": 28, "pan": 50}},
+    {"block": "MOD", "model": "ST.Chorus", "params": {"inten.": 40, "width": 75, "rate": 20}},
+    {"block": "DLY", "model": "Digi Delay", "params": {"e.level": 30, "f.back": 35, "d.time": 45}},
+    {"block": "RVB", "model": "Hall", "params": {"decay": 85, "pre.d": 25, "liveliness": 55, "level": 40}}
+  ],
+  "scenes": {
+    "2": {
+      "on": ["EFX"],
+      "off": ["CMP", "MOD"],
+      "params": {"DLY": {"e.level": 22, "f.back": 25}},
+      "models": {"RVB": {"model": "Room", "params": {"decay": 60, "tone": 45, "level": 32}}}
+    },
+    "3": {
+      "on": ["EFX"],
+      "off": ["CMP"],
+      "params": {
+        "EFX": {"sustain": 85},
+        "MOD": {"inten.": 30},
+        "DLY": {"e.level": 35, "f.back": 50},
+        "RVB": {"decay": 100, "level": 55}
+      }
+    }
+  }
+}

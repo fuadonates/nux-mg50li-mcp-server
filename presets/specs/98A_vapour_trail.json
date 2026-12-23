@@ -1,0 +1,99 @@
+{
+  "slot": "98A",
+  "name": "RIDE VAPOUR",
+  "exp": [
+    "RVB",
+    "Hall",
+    "level"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 60
+      }
+    },
+    {
+      "block": "CMP",
+      "model": "Rose Comp",
+      "params": {
+        "sustain": 55,
+        "level": 55
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Class A30",
+      "params": {
+        "gain": 30,
+        "bass": 40,
+        "treble": 65
+      }
+    },
+    {
+      "block": "IR",
+      "model": "AC30+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "Detune",
+      "params": {
+        "shift-l": 45,
+        "mix": 40,
+        "shift-r": 55
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "enabled": false,
+      "params": {
+        "e.level": 25,
+        "f.back": 30,
+        "d.time": 45
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 50,
+        "pre.d": 20,
+        "liveliness": 50,
+        "level": 25
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "params": {
+        "MOD": {
+          "mix": 55
+        },
+        "RVB": {
+          "level": 30
+        }
+      }
+    },
+    "3": {
+      "on": [
+        "DLY"
+      ],
+      "params": {
+        "RVB": {
+          "decay": 90,
+          "level": 50
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "slot": "98C",
+  "name": "GZ NIEBLA TOTAL",
+  "exp": [
+    "RVB",
+    "Hall",
+    "level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 35,
+        "decay": 35
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Katana",
+      "params": {
+        "boost": 60,
+        "volume": 55
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Brit 800",
+      "params": {
+        "gain": 55,
+        "master": 50,
+        "bass": 55,
+        "middle": 45,
+        "treble": 55,
+        "pres.": 45
+      }
+    },
+    {
+      "block": "IR",
+      "model": "M1960+G12M",
+      "params": {
+        "level": 50,
+        "low cut": 39,
+        "high cut": 27,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "CE-2",
+      "params": {
+        "rate": 25,
+        "depth": 50
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Digi Delay",
+      "params": {
+        "e.level": 30,
+        "f.back": 45,
+        "d.time": 50
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 90,
+        "pre.d": 40,
+        "liveliness": 60,
+        "level": 45
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "EFX"
+      ]
+    },
+    "3": {
+      "params": {
+        "RVB": {
+          "level": 55
+        },
+        "DLY": {
+          "e.level": 40
+        }
+      }
+    }
+  }
+}

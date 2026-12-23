@@ -1,0 +1,19 @@
+{
+  "slot": "93A",
+  "name": "PP ECO FURS",
+  "exp": ["MOD", "Phaser 90", "speed"],
+  "chain": [
+    {"block": "NG", "model": "Noise Gate", "params": {"sens": 20, "decay": 45}},
+    {"block": "CMP", "model": "Rose Comp", "params": {"sustain": 40, "level": 55}},
+    {"block": "AMP", "model": "Tweedy", "params": {"inst": 45, "mic": 30, "tone": 60}},
+    {"block": "IR", "model": "FBluesDeville112", "params": {"level": 50, "low cut": 36, "high cut": 38, "pan": 50}},
+    {"block": "MOD", "model": "Phaser 90", "params": {"speed": 30}},
+    {"block": "DLY", "model": "Tape Echo", "params": {"time": 52, "level": 30, "repeat": 35}},
+    {"block": "RVB", "model": "Spring", "params": {"decay": 50, "level": 35}}
+  ],
+  "scenes": {
+    "1": {"off": ["MOD"]},
+    "2": {"params": {"DLY": {"level": 35}}},
+    "3": {"params": {"MOD": {"speed": 55}, "AMP": {"inst": 65}, "DLY": {"repeat": 55}}}
+  }
+}

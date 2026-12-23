@@ -1,0 +1,23 @@
+{
+  "slot": "99C",
+  "name": "GZ FUZZ PARALELO",
+  "exp": ["DLY", "Analog Delay", "echo"],
+  "ctrl": "TAP",
+  "chain": [
+    {"block": "NG", "model": "Noise Gate", "params": {"sens": 30, "decay": 50}},
+    {"block": "DIV", "params": {"a level": 100, "b level": 60}},
+    {"block": "EFX", "model": "Muff Fuzz", "params": {"volume": 50, "tone": 45, "sustain": 80}},
+    {"block": "MIX"},
+    {"block": "AMP", "model": "Class A30", "params": {"gain": 35, "bass": 45, "treble": 50}},
+    {"block": "IR", "model": "AC30+AlnicoBlue", "params": {"level": 50}},
+    {"block": "DLY", "model": "Analog Delay", "params": {"repeat": 45, "echo": 35, "inten.": 30}},
+    {"block": "RVB", "model": "Hall", "params": {"decay": 70, "level": 45}}
+  ],
+  "branch_b": [
+    {"block": "EQ", "model": "6-Band EQ", "params": {"100": 40, "6.4k": 55}}
+  ],
+  "scenes": {
+    "2": {"params": {"DIV": {"b level": 0}}},
+    "3": {"off": ["EFX"], "params": {"DIV": {"a level": 0, "b level": 100}, "RVB": {"level": 55}}}
+  }
+}

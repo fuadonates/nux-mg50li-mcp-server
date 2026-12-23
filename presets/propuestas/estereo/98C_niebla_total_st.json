@@ -1,0 +1,97 @@
+{
+  "slot": "98C",
+  "name": "NIEBLA TOTAL ST",
+  "exp": [
+    "RVB",
+    "Hall",
+    "level"
+  ],
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 35,
+        "decay": 35
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Katana",
+      "params": {
+        "boost": 60,
+        "volume": 55
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Brit 800",
+      "params": {
+        "gain": 55,
+        "master": 50,
+        "bass": 55,
+        "middle": 45,
+        "treble": 55,
+        "pres.": 45
+      }
+    },
+    {
+      "block": "IR",
+      "model": "M1960+G12M",
+      "params": {
+        "level": 50,
+        "low cut": 39,
+        "high cut": 27,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "ST.Chorus",
+      "params": {
+        "rate": 25,
+        "inten.": 50,
+        "width": 80
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Stereo Delay",
+      "params": {
+        "l.level": 30,
+        "l.repeat": 45,
+        "l.time": 50,
+        "r.level": 6,
+        "r.time": 66,
+        "r.repeat": 55
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 90,
+        "pre.d": 40,
+        "liveliness": 60,
+        "level": 45
+      }
+    }
+  ],
+  "scenes": {
+    "1": {
+      "off": [
+        "EFX"
+      ]
+    },
+    "3": {
+      "params": {
+        "RVB": {
+          "level": 55
+        },
+        "DLY": {
+          "l.level": 40
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "slot": "97C",
+  "name": "ALISON ST",
+  "exp": [
+    "RVB",
+    "Hall",
+    "level"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 60
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Turbo OD",
+      "enabled": false,
+      "params": {
+        "level": 50,
+        "tone": 50,
+        "drive": 45
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Class A30",
+      "params": {
+        "gain": 35,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "AC30+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 35,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "ST.Chorus",
+      "params": {
+        "inten.": 45,
+        "width": 75,
+        "rate": 20
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Stereo Delay",
+      "params": {
+        "l.time": 50,
+        "l.level": 32,
+        "l.repeat": 40,
+        "r.level": 6,
+        "r.time": 66,
+        "r.repeat": 50
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 85,
+        "pre.d": 25,
+        "liveliness": 55,
+        "level": 45
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "on": [
+        "EFX"
+      ],
+      "params": {
+        "MOD": {
+          "inten.": 35
+        },
+        "DLY": {
+          "l.level": 26
+        },
+        "RVB": {
+          "level": 42
+        }
+      }
+    },
+    "3": {
+      "on": [
+        "EFX"
+      ],
+      "models": {
+        "MOD": {
+          "model": "Flanger",
+          "params": {
+            "level": 45,
+            "rate": 20,
+            "width": 65,
+            "f.back": 50
+          }
+        }
+      },
+      "params": {
+        "EFX": {
+          "drive": 55
+        },
+        "DLY": {
+          "l.level": 36,
+          "l.repeat": 50,
+          "r.repeat": 60
+        },
+        "RVB": {
+          "decay": 100,
+          "level": 55
+        }
+      }
+    }
+  }
+}

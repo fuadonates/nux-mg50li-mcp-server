@@ -1,0 +1,115 @@
+{
+  "slot": "83B",
+  "name": "LUSH SWEETNESS",
+  "exp": [
+    "RVB",
+    "Hall",
+    "level"
+  ],
+  "ctrl": "TAP",
+  "chain": [
+    {
+      "block": "NG",
+      "model": "Noise Gate",
+      "params": {
+        "sens": 20,
+        "decay": 55
+      }
+    },
+    {
+      "block": "EFX",
+      "model": "Muff Fuzz",
+      "enabled": false,
+      "params": {
+        "volume": 45,
+        "tone": 40,
+        "sustain": 60
+      }
+    },
+    {
+      "block": "AMP",
+      "model": "Deluxe Rvb",
+      "params": {
+        "gain": 35,
+        "bass": 45,
+        "treble": 55
+      }
+    },
+    {
+      "block": "IR",
+      "model": "FDeluxe112+AlnicoBlue",
+      "params": {
+        "level": 50,
+        "low cut": 38,
+        "high cut": 30,
+        "pan": 50
+      }
+    },
+    {
+      "block": "MOD",
+      "model": "ST.Chorus",
+      "params": {
+        "inten.": 55,
+        "width": 80,
+        "rate": 25
+      }
+    },
+    {
+      "block": "DLY",
+      "model": "Tape Echo",
+      "params": {
+        "time": 45,
+        "level": 25,
+        "repeat": 35
+      }
+    },
+    {
+      "block": "RVB",
+      "model": "Hall",
+      "params": {
+        "decay": 75,
+        "pre.d": 25,
+        "liveliness": 55,
+        "level": 35
+      }
+    }
+  ],
+  "scenes": {
+    "2": {
+      "on": [
+        "EFX"
+      ],
+      "params": {
+        "EFX": {
+          "volume": 7
+        }
+      }
+    },
+    "3": {
+      "on": [
+        "EFX"
+      ],
+      "params": {
+        "EFX": {
+          "sustain": 75,
+          "volume": 7
+        },
+        "DLY": {
+          "level": 32,
+          "repeat": 45
+        },
+        "RVB": {
+          "decay": 90,
+          "level": 45
+        }
+      }
+    },
+    "1": {
+      "params": {
+        "IR": {
+          "level": 45
+        }
+      }
+    }
+  }
+}
